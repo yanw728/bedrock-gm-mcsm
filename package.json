@@ -1,0 +1,16 @@
+{
+  "name": "bedrock-gm",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests && node --check web/players.js && node --check web/players-entry.js && npm run demo && node tests/ui.cjs && node tests/screens.cjs",
+    "demo": "python3 ops/preview.py",
+    "build": "python3 ops/build.py"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  },
+  "license": "MIT",
+  "description": "Bedrock GM for MCSManager",
+  "repository": "github:yanw728/bedrock-gm-mcsm"
+}

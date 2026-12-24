@@ -1,0 +1,6 @@
+#!/bin/sh
+# Example for one rootful Podman container. Install as a root-owned executable.
+set -eu
+[ "$#" -eq 0 ] || exit 2
+/usr/bin/systemctl is-active --quiet minecraft-bedrock.service
+exec /usr/bin/podman attach --sig-proxy=false minecraft-bedrock

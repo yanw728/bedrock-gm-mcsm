@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="same-origin">
+<title>基岩版 · GM 管理中心</title>
+<link rel="stylesheet" href="players.css?v=5">
+<script src="players.js?v=7" defer></script>
+</head>
+<body>
+<main>
+<a id="back" href="./">← 返回实例控制台</a>
+<div class="brand"><div><small>BEDROCK GM &nbsp; / &nbsp; MCSManager</small><h1>GM 管理中心</h1></div><button id="language" class="secondary" type="button">English</button></div>
+<p class="sub" id="server-name">请从具体服务器的控制台进入</p>
+
+<div id="controls" hidden>
+
+<section id="online">
+<div class="row"><h2>在线玩家 <span id="count"></span></h2><button id="refresh" class="secondary">刷新</button></div>
+<ul id="players" hidden></ul>
+<label class="recipient-bar">当前操作玩家<select id="recipient" required></select></label>
+</section>
+
+<nav class="dock" aria-label="功能分区">
+<button data-page="family" aria-pressed="true">常用</button><button data-page="teleport" aria-pressed="false">探险</button><button data-page="kits" aria-pressed="false">装备</button><button data-page="world" aria-pressed="false">管理</button>
+</nav>
+<section id="family" class="stack">
+<h2>常用操作</h2>
+<div class="shortcuts"><button id="find-challenge">找挑战</button><button id="friend-link">找朋友</button><button id="kits-link">发套装</button><button id="item-link">找物品</button></div>
+<h3>玩家救援</h3>
+<div class="family-grid" id="rescue"><button type="button" id="heal-player" class="secondary player-action">满血饱食</button></div>
+<details><summary>重生点 · 与回家传送分开</summary>
+<p class="sub">个人重生点只影响所选玩家。世界出生点影响新玩家及没有个人重生点的玩家。只接受主世界可站立的位置。</p>
+<div class="family-grid" id="birth"></div>
+<div class="spawn-inputs"><input id="spawn-x" placeholder="X" aria-label="重生 X"><input id="spawn-y" placeholder="Y" aria-label="重生 Y"><input id="spawn-z" placeholder="Z" aria-label="重生 Z"></div>
+<div class="family-grid" id="spawn-actions"></div></details>
+
+<details><summary>全员提醒、白名单与临时下线</summary>
+<label>发给所有人<input id="notice" maxlength="40" value="十分钟后集合"></label>
+<div class="hunt-tabs" id="presets"></div><div id="announce"></div>
+<h3>进出管理</h3><label>Xbox 玩家名<input id="allow-name" maxlength="32" autocomplete="off"></label><div class="family-grid" id="access"></div>
+<small>临时下线后还能再进。家人和朋友保留普通成员权限，白名单保持开启。</small></details>
+<output id="family-result" aria-live="polite"></output>
+</section>
+<section id="teleport">
+<h2>想去哪里？</h2>
+<p class="sub" id="tp-who">选好上面的玩家，再选择要做的事。</p>
+<div id="gm-locations">
+<small id="gm-world"></small>
+<div class="row"><strong id="gm-position">正在读取位置…</strong><button class="secondary chip" id="gm-refresh">刷新位置</button></div>
+<div class="tp-save-row"><input id="gm-title" placeholder="地点名（可不填）" maxlength="24" aria-label="共享地点名称"><button id="gm-mark">收藏这里</button></div>
+<div class="gm-pair"><div><button id="gm-home">回家</button><small id="gm-home-label"></small></div><div><button id="gm-back">返回上一处</button><small id="gm-back-label"></small></div></div>
+<button id="gm-set" class="secondary">设这里为家</button><small>家是传送点。死亡后在哪里醒来，请在「家庭常用」设置重生点。</small>
+</div>
+<p id="tp-note" role="status" aria-live="polite"></p>
+<div class="tp-modes" role="group" aria-label="传送方式">
+<button data-mode="friend" aria-pressed="true">找朋友</button>
+<button data-mode="explore" aria-pressed="false">找挑战</button>
+<button data-mode="home" aria-pressed="false">收藏地点</button>
+</div>
+<div class="stack" id="tp-friend">
+<label>选一位朋友<select id="tp-target"></select></label>
+<div id="tp-friend-hint" class="tp-tip"></div>
+<button id="tp-btn" disabled>去找朋友</button>
+<button id="tp-bring" class="secondary" disabled>把朋友带过来</button>
+<button id="tp-all" class="secondary" disabled>全员集合</button>
+</div>
+<div class="stack" id="tp-explore" hidden>
+<p class="tp-tip" id="tp-origin"></p>
+<div id="hunt-tabs" class="hunt-tabs"></div>
+<input id="hunt-query" type="search" placeholder="搜全部地点、玩法或 ID，如鞘翅、樱花" aria-label="搜索挑战">
+<small id="hunt-total" aria-live="polite"></small>
+<div id="tp-choices"></div>
+<details id="advanced-locate">
+<summary>高级定位 · 新区块、兴趣点、当前维度</summary>
+<div class="stack">
+<label>查找类型<select id="loc-kind"><option value="structure">建筑结构</option><option value="biome">生物群系</option><option value="poi">兴趣点 · 类型或标签</option></select></label>
+<label>搜索中文或 ID<input type="search" id="loc-filter" placeholder="例如 樱花、废弃营地、fortress"></label>
+<select aria-label="目标地点" id="loc-key"></select>
+<label id="loc-new"><input type="checkbox" id="fresh"> 只找新区块中的结构</label>
+<p class="tp-tip" id="loc-info"></p>
+<button type="button" id="loc-run" disabled>查询坐标，不传送</button>
+<output id="loc-out" aria-live="polite"></output>
+<button type="button" class="secondary" id="loc-ground" hidden>检查附近地面，暂不传送</button>
+</div></details>
+<div id="tp-found" hidden>
+<strong id="tp-found-name"></strong>
+<p id="tp-location"></p>
+<p id="tp-guide"></p>
+<button type="button" id="tp-use" class="secondary">寻找附近落点</button>
+</div>
+<details open><summary>探索记录 · 最近发现的 30 处</summary>
+<p class="tp-tip">同地图共享。到访仅记录当前玩家通过探索记录或挑战按钮成功传送，未记录不代表没去过。</p>
+<div id="discoveries"></div></details>
+</div>
+<div class="stack" id="tp-home" hidden>
+<div id="tp-places"></div><div id="gm-old"></div>
+<details id="tp-details">
+<summary>高级选项 · 手动输入坐标</summary>
+<div class="stack">
+<p class="sub">已知坐标时才需要填写。平时站在目的地，点击上方的「收藏这里」即可。</p>
+<label>地点在哪个世界？<select id="tp-dim"><option value="overworld">主世界</option><option value="nether">下界</option><option value="the_end">末地</option></select></label>
+<div class="tp-xyz">
+<label>X 东西<input id="tp-x" placeholder="如 120" maxlength="9"></label>
+<label>Y 高度<input id="tp-y" placeholder="如 65" maxlength="4"></label>
+<label>Z 南北<input id="tp-z" placeholder="如 -80" maxlength="9"></label>
+</div>
+<p class="tp-tip">只用亲自确认过的落点。游戏可以检查是否被方块挡住，但不会保证脚下是地面。</p>
+<button id="tp-go" disabled>传送到坐标</button>
+<div class="tp-save-row"><input id="tp-name" aria-label="地点名称" placeholder="家、基地、村庄…" maxlength="24"><button id="tp-save" class="secondary">保存地点</button></div>
+<small class="sub">地点由 Bedrock GM Service保存。家和返回点按玩家单独记录。</small>
+</div>
+</details>
+</div>
+
+</section>
+
+<section id="kits">
+<h2>一键发放 · 套装与稀有物品</h2>
+<div class="tabs" role="tablist">
+<button type="button" class="tab active" data-tab="kits" role="tab" aria-selected="true">常用套装</button>
+<button type="button" class="tab" data-tab="adventure" role="tab" aria-selected="false">挑战补给</button>
+<button type="button" class="tab" data-tab="build" role="tab" aria-selected="false">建筑资源</button>
+<button type="button" class="tab" data-tab="rare" role="tab" aria-selected="false">稀有神器</button>
+<button type="button" class="tab" data-tab="explore" role="tab" aria-selected="false">实用探索</button>
+</div>
+<div id="quick-grid" class="quick-grid"></div>
+</section>
+
+<section id="enchants">
+<h2>主手附魔</h2>
+<p>请让玩家先拿起对应物品。附魔作用于执行时的主手，切换物品可能导致附错。</p>
+<label>附魔<select id="ench"></select></label>
+<label>等级<select id="level"></select></label>
+<p id="gear" class="tp-tip"></p>
+<button id="apply-ench" disabled>确认主手附魔</button>
+</section>
+<section id="items">
+<h2>搜索全部物品（1,640 项）</h2>
+<form id="give-form">
+<label>搜索物品<input id="item-search" type="search" placeholder="支持中文、英文或新版本物品 ID，如：钻石剑、elytra"></label>
+<label>分类<select id="item-category"><option value="">全部</option><option value="常用">常用</option></select></label>
+<div class="row fields">
+<label>物品<select id="item" required></select></label>
+<output id="item-detail"></output>
+<label id="variant-row" hidden>药水种类<select id="variant"></select></label>
+<label>数量<input id="amount" type="number" min="1" max="64" value="1" required></label>
+</div>
+<div class="row quick-amounts">
+<small id="item-count"></small>
+<div class="btn-group">
+<button type="button" class="secondary chip" data-amount="1">×1</button>
+<button type="button" class="secondary chip" data-amount="16">×16</button>
+<button type="button" class="secondary chip" data-amount="64">×64</button>
+<button type="button" id="item-more" class="secondary chip" hidden>显示更多</button>
+</div>
+</div>
+<div class="row actions">
+<button id="give">发送选中物品</button>
+<button id="give-custom" type="button" class="secondary" hidden>按输入 ID 发放</button>
+</div>
+</form>
+</section>
+
+<section id="player">
+<a id="manual" href="https://learn.microsoft.com/minecraft/creator/commands/commands/" target="_blank" rel="noopener noreferrer">命令手册 ↗</a>
+<h2>玩家快捷操作</h2>
+<div class="stack">
+<div class="row actions">
+
+<button type="button" class="secondary player-action" data-gamemode="creative">切创造</button>
+<button type="button" class="secondary player-action" data-gamemode="adventure">切冒险</button>
+</div>
+<div class="row actions">
+<details><summary>仅限家长 · 管理权限</summary><button type="button" class="secondary player-action" data-op="op">设为管理员</button>
+<button type="button" class="secondary player-action" data-op="deop">取消管理员</button></details>
+
+</div>
+
+</div>
+</section>
+
+<section id="world">
+<h2>世界控制</h2><details><summary>家庭规则 · 先查询，再调整</summary>
+<div class="family-grid" id="rules"></div><div class="family-grid" id="adjust"></div></details>
+<div class="stack">
+<div class="row actions">
+<button type="button" class="secondary world-action" data-world="time-day">调为白天</button>
+<button type="button" class="secondary world-action" data-world="time-night">调为夜晚</button>
+<button type="button" class="secondary world-action" data-world="weather-clear">晴天</button>
+<button type="button" class="secondary world-action" data-world="weather-rain">下雨</button>
+</div>
+<div class="row actions">
+<button type="button" class="secondary world-action" data-world="keepinv-on">开启死亡不掉落</button>
+<button type="button" class="secondary world-action" data-world="keepinv-off">关闭死亡不掉落</button>
+</div>
+</div>
+</section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>

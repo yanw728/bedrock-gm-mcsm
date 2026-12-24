@@ -1,0 +1,1605 @@
+{
+  "biome": {
+    "bamboo_jungle": [
+      "竹林",
+      "overworld",
+      true
+    ],
+    "bamboo_jungle_hills": [
+      "竹林丘陵",
+      "overworld",
+      true
+    ],
+    "basalt_deltas": [
+      "玄武岩三角洲",
+      "nether",
+      true
+    ],
+    "beach": [
+      "沙滩",
+      "overworld",
+      true
+    ],
+    "birch_forest": [
+      "桦木森林",
+      "overworld",
+      true
+    ],
+    "birch_forest_hills": [
+      "桦木森林丘陵",
+      "overworld",
+      true
+    ],
+    "birch_forest_hills_mutated": [
+      "原始桦木丘陵",
+      "overworld",
+      true
+    ],
+    "birch_forest_mutated": [
+      "原始桦木森林",
+      "overworld",
+      true
+    ],
+    "cherry_grove": [
+      "樱花树林",
+      "overworld",
+      true
+    ],
+    "cold_beach": [
+      "积雪沙滩",
+      "overworld",
+      true
+    ],
+    "cold_ocean": [
+      "冷水海洋",
+      "overworld",
+      true
+    ],
+    "cold_taiga": [
+      "积雪针叶林",
+      "overworld",
+      true
+    ],
+    "cold_taiga_hills": [
+      "积雪针叶林丘陵",
+      "overworld",
+      true
+    ],
+    "cold_taiga_mutated": [
+      "积雪针叶林山地",
+      "overworld",
+      true
+    ],
+    "crimson_forest": [
+      "绯红森林",
+      "nether",
+      true
+    ],
+    "dappled_forest": [
+      "斑驳森林",
+      "overworld",
+      false
+    ],
+    "deep_cold_ocean": [
+      "冷水深海",
+      "overworld",
+      true
+    ],
+    "deep_dark": [
+      "深暗之域",
+      "overworld",
+      true
+    ],
+    "deep_frozen_ocean": [
+      "封冻深海",
+      "overworld",
+      true
+    ],
+    "deep_lukewarm_ocean": [
+      "温水深海",
+      "overworld",
+      true
+    ],
+    "deep_ocean": [
+      "深海",
+      "overworld",
+      true
+    ],
+    "desert": [
+      "沙漠",
+      "overworld",
+      true
+    ],
+    "desert_hills": [
+      "沙漠丘陵",
+      "overworld",
+      true
+    ],
+    "desert_mutated": [
+      "沙漠湖泊",
+      "overworld",
+      true
+    ],
+    "dripstone_caves": [
+      "溶洞",
+      "overworld",
+      true
+    ],
+    "extreme_hills": [
+      "风袭丘陵（山地）",
+      "overworld",
+      true
+    ],
+    "extreme_hills_edge": [
+      "山地边缘",
+      "overworld",
+      true
+    ],
+    "extreme_hills_mutated": [
+      "风袭沙砾丘陵",
+      "overworld",
+      true
+    ],
+    "extreme_hills_plus_trees": [
+      "风袭森林",
+      "overworld",
+      true
+    ],
+    "extreme_hills_plus_trees_mutated": [
+      "风袭沙砾森林",
+      "overworld",
+      true
+    ],
+    "flower_forest": [
+      "繁花森林",
+      "overworld",
+      true
+    ],
+    "forest": [
+      "森林",
+      "overworld",
+      true
+    ],
+    "forest_hills": [
+      "繁茂丘陵",
+      "overworld",
+      true
+    ],
+    "frozen_ocean": [
+      "冻洋",
+      "overworld",
+      true
+    ],
+    "frozen_peaks": [
+      "冰封山峰",
+      "overworld",
+      true
+    ],
+    "frozen_river": [
+      "冻河",
+      "overworld",
+      true
+    ],
+    "grove": [
+      "雪林",
+      "overworld",
+      true
+    ],
+    "hell": [
+      "下界荒地",
+      "nether",
+      true
+    ],
+    "ice_caves": [
+      "冰洞",
+      "overworld",
+      false
+    ],
+    "ice_mountains": [
+      "雪山",
+      "overworld",
+      true
+    ],
+    "ice_plains": [
+      "积雪平原",
+      "overworld",
+      true
+    ],
+    "ice_plains_spikes": [
+      "冰刺之地",
+      "overworld",
+      true
+    ],
+    "jagged_peaks": [
+      "尖峭山峰",
+      "overworld",
+      true
+    ],
+    "jungle": [
+      "丛林",
+      "overworld",
+      true
+    ],
+    "jungle_edge": [
+      "稀疏丛林",
+      "overworld",
+      true
+    ],
+    "jungle_edge_mutated": [
+      "稀疏丛林边缘",
+      "overworld",
+      true
+    ],
+    "jungle_hills": [
+      "丛林丘陵",
+      "overworld",
+      true
+    ],
+    "jungle_mutated": [
+      "丛林变种",
+      "overworld",
+      true
+    ],
+    "legacy_frozen_ocean": [
+      "旧版冻洋",
+      "overworld",
+      true
+    ],
+    "lukewarm_ocean": [
+      "温水海洋",
+      "overworld",
+      true
+    ],
+    "lush_caves": [
+      "繁茂洞穴",
+      "overworld",
+      true
+    ],
+    "mangrove_swamp": [
+      "红树林沼泽",
+      "overworld",
+      true
+    ],
+    "meadow": [
+      "草甸",
+      "overworld",
+      true
+    ],
+    "mega_taiga": [
+      "原始松木针叶林",
+      "overworld",
+      true
+    ],
+    "mega_taiga_hills": [
+      "原始针叶林丘陵",
+      "overworld",
+      true
+    ],
+    "mesa": [
+      "恶地",
+      "overworld",
+      true
+    ],
+    "mesa_bryce": [
+      "风蚀恶地",
+      "overworld",
+      true
+    ],
+    "mesa_plateau": [
+      "恶地高原",
+      "overworld",
+      true
+    ],
+    "mesa_plateau_mutated": [
+      "恶地高原变种",
+      "overworld",
+      true
+    ],
+    "mesa_plateau_stone": [
+      "疏林恶地",
+      "overworld",
+      true
+    ],
+    "mesa_plateau_stone_mutated": [
+      "疏林恶地变种",
+      "overworld",
+      true
+    ],
+    "mushroom_island": [
+      "蘑菇岛",
+      "overworld",
+      true
+    ],
+    "mushroom_island_shore": [
+      "蘑菇岛岸",
+      "overworld",
+      true
+    ],
+    "ocean": [
+      "海洋",
+      "overworld",
+      true
+    ],
+    "pale_garden": [
+      "苍白之园",
+      "overworld",
+      true
+    ],
+    "plains": [
+      "平原",
+      "overworld",
+      true
+    ],
+    "redwood_taiga_hills_mutated": [
+      "原始云杉丘陵",
+      "overworld",
+      true
+    ],
+    "redwood_taiga_mutated": [
+      "原始云杉针叶林",
+      "overworld",
+      true
+    ],
+    "river": [
+      "河流",
+      "overworld",
+      true
+    ],
+    "roofed_forest": [
+      "黑森林",
+      "overworld",
+      true
+    ],
+    "roofed_forest_mutated": [
+      "黑森林丘陵",
+      "overworld",
+      true
+    ],
+    "savanna": [
+      "热带草原",
+      "overworld",
+      true
+    ],
+    "savanna_mutated": [
+      "风袭热带草原",
+      "overworld",
+      true
+    ],
+    "savanna_plateau": [
+      "热带高原",
+      "overworld",
+      true
+    ],
+    "savanna_plateau_mutated": [
+      "破碎热带高原",
+      "overworld",
+      true
+    ],
+    "snowy_slopes": [
+      "积雪山坡",
+      "overworld",
+      true
+    ],
+    "soulsand_valley": [
+      "灵魂沙峡谷",
+      "nether",
+      true
+    ],
+    "stone_beach": [
+      "石岸",
+      "overworld",
+      true
+    ],
+    "stony_peaks": [
+      "裸岩山峰",
+      "overworld",
+      true
+    ],
+    "sulfur_caves": [
+      "硫磺洞穴",
+      "overworld",
+      true
+    ],
+    "sunflower_plains": [
+      "向日葵平原",
+      "overworld",
+      true
+    ],
+    "swampland": [
+      "沼泽",
+      "overworld",
+      true
+    ],
+    "swampland_mutated": [
+      "沼泽丘陵",
+      "overworld",
+      true
+    ],
+    "taiga": [
+      "针叶林",
+      "overworld",
+      true
+    ],
+    "taiga_hills": [
+      "针叶林丘陵",
+      "overworld",
+      true
+    ],
+    "taiga_mutated": [
+      "针叶林山地",
+      "overworld",
+      true
+    ],
+    "the_end": [
+      "末地",
+      "the_end",
+      true
+    ],
+    "warm_ocean": [
+      "暖水海洋（珊瑚礁）",
+      "overworld",
+      true
+    ],
+    "warped_forest": [
+      "诡异森林",
+      "nether",
+      true
+    ]
+  },
+  "structure": {
+    "abandoned_camp_bamboo_jungle": [
+      "竹林废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_birch_forest": [
+      "桦木森林废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_birch_forest_mutated": [
+      "原始桦木森林废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_cherry_grove": [
+      "樱花树林废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_cold_taiga": [
+      "积雪针叶林废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_dappled_forest": [
+      "斑驳森林废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_extreme_hills_plus_trees": [
+      "风袭森林废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_flower_forest": [
+      "繁花森林废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_forest": [
+      "森林废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_jungle_edge": [
+      "稀疏丛林废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_meadow": [
+      "草甸废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_mega_taiga": [
+      "原始松木针叶林废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_mesa_plateau_stone": [
+      "疏林恶地废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_pale_garden": [
+      "苍白之园废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_redwood_taiga_mutated": [
+      "原始云杉针叶林废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_savanna": [
+      "热带草原废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_swampland": [
+      "沼泽废弃营地",
+      "overworld",
+      false
+    ],
+    "abandoned_camp_taiga": [
+      "针叶林废弃营地",
+      "overworld",
+      false
+    ],
+    "ancient_city": [
+      "远古城市",
+      "overworld",
+      true
+    ],
+    "bastion_remnant": [
+      "堡垒遗迹",
+      "nether",
+      true
+    ],
+    "buried_treasure": [
+      "埋藏的宝藏",
+      "overworld",
+      true
+    ],
+    "end_city": [
+      "末地城（鞘翅潜影贝）",
+      "the_end",
+      true
+    ],
+    "fortress": [
+      "下界要塞",
+      "nether",
+      true
+    ],
+    "mansion": [
+      "林地府邸",
+      "overworld",
+      true
+    ],
+    "mineshaft": [
+      "废弃矿井",
+      "overworld",
+      true
+    ],
+    "monument": [
+      "海底神殿",
+      "overworld",
+      true
+    ],
+    "pillager_outpost": [
+      "掠夺者前哨站",
+      "overworld",
+      true
+    ],
+    "ruined_portal": [
+      "废弃传送门",
+      "overworld / nether",
+      true
+    ],
+    "ruins": [
+      "海底废墟",
+      "overworld",
+      true
+    ],
+    "shipwreck": [
+      "沉船",
+      "overworld",
+      true
+    ],
+    "stronghold": [
+      "要塞（末地传送门）",
+      "overworld",
+      true
+    ],
+    "temple": [
+      "神殿/神庙/雪屋/女巫小屋",
+      "overworld",
+      true
+    ],
+    "trail_ruins": [
+      "古迹废墟",
+      "overworld",
+      true
+    ],
+    "trial_chambers": [
+      "试炼密室",
+      "overworld",
+      true
+    ],
+    "village": [
+      "村庄",
+      "overworld",
+      true
+    ]
+  },
+  "enchant": {
+    "aqua_affinity": [
+      "水下速掘",
+      1,
+      "头盔（消除水下挖掘减速惩罚）"
+    ],
+    "bane_of_arthropods": [
+      "节肢杀手",
+      5,
+      "剑、斧、重锤（对蜘蛛/蠹虫增伤并施加缓慢）"
+    ],
+    "binding": [
+      "绑定诅咒",
+      1,
+      "穿戴类装备（穿上后除非死亡或损坏否则无法脱下）"
+    ],
+    "blast_protection": [
+      "爆炸保护",
+      4,
+      "全套盔甲（减少爆炸伤害与击退）"
+    ],
+    "breach": [
+      "破甲",
+      4,
+      "重锤（无视目标部分护甲穿透减伤，与致密互斥，1.21+）"
+    ],
+    "channeling": [
+      "引雷",
+      1,
+      "三叉戟（雷雨天命中露天目标召唤闪电）"
+    ],
+    "density": [
+      "致密",
+      5,
+      "重锤（每格下落高度额外增加砸击伤害，1.21+）"
+    ],
+    "depth_strider": [
+      "深海探索者",
+      3,
+      "靴子（提升水下游泳行走速度，与冰霜行者互斥）"
+    ],
+    "efficiency": [
+      "效率",
+      5,
+      "镐、斧、锹、锄、剪刀（大幅提升挖掘速度）"
+    ],
+    "feather_falling": [
+      "摔落缓冲",
+      4,
+      "靴子（大幅减少高空跌落与珍珠传送伤害）"
+    ],
+    "fire_aspect": [
+      "火焰附加",
+      2,
+      "剑、重锤（点燃命中的目标）"
+    ],
+    "fire_protection": [
+      "火焰保护",
+      4,
+      "全套盔甲（减少火伤与着火时间）"
+    ],
+    "flame": [
+      "火矢",
+      1,
+      "弓（射出燃烧火箭）"
+    ],
+    "fortune": [
+      "时运",
+      3,
+      "镐、斧、锹、锄（大幅增加钻石/矿物/农作物掉落数量）"
+    ],
+    "frost_walker": [
+      "冰霜行者",
+      2,
+      "靴子（脚下水面凝结成霜冰）"
+    ],
+    "impaling": [
+      "穿刺",
+      5,
+      "三叉戟（基岩版对水中或雨中一切生物均大幅增伤）"
+    ],
+    "infinity": [
+      "无限",
+      1,
+      "弓（背包有 1 支普通箭即可无限射击，与经验修补互斥）"
+    ],
+    "knockback": [
+      "击退",
+      2,
+      "剑（增加击退距离）"
+    ],
+    "looting": [
+      "抢夺",
+      3,
+      "剑（增加怪物掉落物数量与稀有掉落率）"
+    ],
+    "loyalty": [
+      "忠诚",
+      3,
+      "三叉戟（投掷后自动飞回手中，与激流互斥）"
+    ],
+    "luck_of_the_sea": [
+      "海之眷顾",
+      3,
+      "钓鱼竿（提高钓出宝藏附魔书概率）"
+    ],
+    "lunge": [
+      "戳刺",
+      3,
+      "长矛/突刺武器（1.26 新增武器附魔）"
+    ],
+    "lure": [
+      "饵钓",
+      3,
+      "钓鱼竿（缩短鱼上钩等待时间）"
+    ],
+    "mending": [
+      "经验修补",
+      1,
+      "几乎所有装备与工具（拾取经验球自动恢复装备耐久）"
+    ],
+    "multishot": [
+      "多重射击",
+      1,
+      "弩（一次消耗 1 支箭呈扇形射出 3 支，与穿透互斥）"
+    ],
+    "piercing": [
+      "穿透",
+      4,
+      "弩（箭矢穿透多个目标并可回收）"
+    ],
+    "power": [
+      "力量",
+      5,
+      "弓（大幅提升箭矢伤害）"
+    ],
+    "projectile_protection": [
+      "弹射物保护",
+      4,
+      "全套盔甲（减少箭矢三叉戟伤害）"
+    ],
+    "protection": [
+      "保护",
+      4,
+      "全套盔甲（综合减伤）"
+    ],
+    "punch": [
+      "冲击",
+      2,
+      "弓（增加箭矢击退距离）"
+    ],
+    "quick_charge": [
+      "快速装填",
+      3,
+      "弩（缩短弩上弦蓄力时间）"
+    ],
+    "respiration": [
+      "水下呼吸",
+      3,
+      "头盔（延长水下氧气时间）"
+    ],
+    "riptide": [
+      "激流",
+      3,
+      "三叉戟（水中或雨天蓄力把玩家发射出去，配鞘翅可飞天）"
+    ],
+    "sharpness": [
+      "锋利",
+      5,
+      "剑、斧（通用近战增伤）"
+    ],
+    "silk_touch": [
+      "精准采集",
+      1,
+      "镐、斧、锹、锄（直接采集矿石/草方块/玻璃本身，与时运互斥）"
+    ],
+    "smite": [
+      "亡灵杀手",
+      5,
+      "剑、斧、重锤（对僵尸/骷髅/凋灵大幅增伤）"
+    ],
+    "soul_speed": [
+      "灵魂疾行",
+      3,
+      "靴子（在灵魂沙/灵魂土上高速奔跑）"
+    ],
+    "swift_sneak": [
+      "迅捷潜行",
+      3,
+      "护腿（大幅提升潜行移动速度）"
+    ],
+    "thorns": [
+      "荆棘",
+      3,
+      "全套盔甲（反弹攻击者伤害）"
+    ],
+    "unbreaking": [
+      "耐久",
+      3,
+      "几乎所有装备与工具（大幅延长耐久寿命）"
+    ],
+    "vanishing": [
+      "消失诅咒",
+      1,
+      "任意装备工具（持有者死亡时物品直接消失不掉落）"
+    ],
+    "wind_burst": [
+      "风爆",
+      3,
+      "重锤（高处砸击命中后把自身弹回高空实现连砸，1.21+）"
+    ]
+  },
+  "potion": {
+    "0": [
+      0,
+      "水瓶"
+    ],
+    "1": [
+      1,
+      "平凡"
+    ],
+    "2": [
+      2,
+      "平凡延长"
+    ],
+    "3": [
+      3,
+      "浓稠"
+    ],
+    "4": [
+      4,
+      "粗制"
+    ],
+    "5": [
+      5,
+      "夜视"
+    ],
+    "6": [
+      6,
+      "夜视延长"
+    ],
+    "7": [
+      7,
+      "隐身"
+    ],
+    "8": [
+      8,
+      "隐身延长"
+    ],
+    "9": [
+      9,
+      "跳跃提升"
+    ],
+    "10": [
+      10,
+      "跳跃提升延长"
+    ],
+    "11": [
+      11,
+      "跳跃提升Ⅱ"
+    ],
+    "12": [
+      12,
+      "抗火"
+    ],
+    "13": [
+      13,
+      "抗火延长"
+    ],
+    "14": [
+      14,
+      "迅捷"
+    ],
+    "15": [
+      15,
+      "迅捷延长"
+    ],
+    "16": [
+      16,
+      "迅捷Ⅱ"
+    ],
+    "17": [
+      17,
+      "缓慢"
+    ],
+    "18": [
+      18,
+      "缓慢延长"
+    ],
+    "19": [
+      19,
+      "水下呼吸"
+    ],
+    "20": [
+      20,
+      "水下呼吸延长"
+    ],
+    "21": [
+      21,
+      "治疗"
+    ],
+    "22": [
+      22,
+      "治疗Ⅱ"
+    ],
+    "23": [
+      23,
+      "伤害"
+    ],
+    "24": [
+      24,
+      "伤害Ⅱ"
+    ],
+    "25": [
+      25,
+      "剧毒"
+    ],
+    "26": [
+      26,
+      "剧毒延长"
+    ],
+    "27": [
+      27,
+      "剧毒Ⅱ"
+    ],
+    "28": [
+      28,
+      "再生"
+    ],
+    "29": [
+      29,
+      "再生延长"
+    ],
+    "30": [
+      30,
+      "再生Ⅱ"
+    ],
+    "31": [
+      31,
+      "力量"
+    ],
+    "32": [
+      32,
+      "力量延长"
+    ],
+    "33": [
+      33,
+      "力量Ⅱ"
+    ],
+    "34": [
+      34,
+      "虚弱"
+    ],
+    "35": [
+      35,
+      "虚弱延长"
+    ],
+    "36": [
+      36,
+      "衰变"
+    ],
+    "37": [
+      37,
+      "神龟"
+    ],
+    "38": [
+      38,
+      "神龟延长"
+    ],
+    "39": [
+      39,
+      "神龟Ⅱ"
+    ],
+    "40": [
+      40,
+      "缓降"
+    ],
+    "41": [
+      41,
+      "缓降延长"
+    ],
+    "42": [
+      42,
+      "缓慢Ⅳ"
+    ],
+    "43": [
+      43,
+      "蓄风"
+    ],
+    "44": [
+      44,
+      "盘丝"
+    ],
+    "45": [
+      45,
+      "渗浆"
+    ],
+    "46": [
+      46,
+      "寄生"
+    ]
+  },
+  "kits": {
+    "kits": [
+      {
+        "label": "铁制全套",
+        "desc": "四件护甲、剑、镐、斧、锹与锄 · 未附魔",
+        "items": [
+          [
+            "iron_helmet",
+            1
+          ],
+          [
+            "iron_chestplate",
+            1
+          ],
+          [
+            "iron_leggings",
+            1
+          ],
+          [
+            "iron_boots",
+            1
+          ],
+          [
+            "iron_sword",
+            1
+          ],
+          [
+            "iron_pickaxe",
+            1
+          ],
+          [
+            "iron_axe",
+            1
+          ],
+          [
+            "iron_shovel",
+            1
+          ],
+          [
+            "iron_hoe",
+            1
+          ]
+        ]
+      },
+      {
+        "label": "钻石全套",
+        "desc": "四件护甲、剑、镐、斧、锹与锄 · 未附魔",
+        "items": [
+          [
+            "diamond_helmet",
+            1
+          ],
+          [
+            "diamond_chestplate",
+            1
+          ],
+          [
+            "diamond_leggings",
+            1
+          ],
+          [
+            "diamond_boots",
+            1
+          ],
+          [
+            "diamond_sword",
+            1
+          ],
+          [
+            "diamond_pickaxe",
+            1
+          ],
+          [
+            "diamond_axe",
+            1
+          ],
+          [
+            "diamond_shovel",
+            1
+          ],
+          [
+            "diamond_hoe",
+            1
+          ]
+        ]
+      },
+      {
+        "label": "生存开局包",
+        "desc": "铁剑、铁镐、面包×16、火把×32",
+        "items": [
+          [
+            "iron_sword",
+            1
+          ],
+          [
+            "iron_pickaxe",
+            1
+          ],
+          [
+            "bread",
+            16
+          ],
+          [
+            "torch",
+            32
+          ]
+        ]
+      },
+      {
+        "label": "钻石探险包",
+        "desc": "钻石剑、钻石镐、盾牌、金苹果×4",
+        "items": [
+          [
+            "diamond_sword",
+            1
+          ],
+          [
+            "diamond_pickaxe",
+            1
+          ],
+          [
+            "shield",
+            1
+          ],
+          [
+            "golden_apple",
+            4
+          ]
+        ]
+      },
+      {
+        "label": "下界合金套装（未附魔）",
+        "desc": "全套下界合金护甲 + 剑 + 镐",
+        "items": [
+          [
+            "netherite_helmet",
+            1
+          ],
+          [
+            "netherite_chestplate",
+            1
+          ],
+          [
+            "netherite_leggings",
+            1
+          ],
+          [
+            "netherite_boots",
+            1
+          ],
+          [
+            "netherite_sword",
+            1
+          ],
+          [
+            "netherite_pickaxe",
+            1
+          ]
+        ]
+      },
+      {
+        "label": "自由飞行包",
+        "desc": "鞘翅 + 烟花火箭×64（滑翔起飞）",
+        "items": [
+          [
+            "elytra",
+            1
+          ],
+          [
+            "firework_rocket",
+            64
+          ]
+        ]
+      }
+    ],
+    "adventure": [
+      {
+        "label": "矿洞勘探",
+        "desc": "铁镐、火把、食物与水桶",
+        "items": [
+          [
+            "iron_pickaxe",
+            1
+          ],
+          [
+            "torch",
+            64
+          ],
+          [
+            "bread",
+            16
+          ],
+          [
+            "water_bucket",
+            1
+          ]
+        ]
+      },
+      {
+        "label": "试炼密室",
+        "desc": "盾牌、钻石剑、弓箭与治疗药水",
+        "items": [
+          [
+            "shield",
+            1
+          ],
+          [
+            "diamond_sword",
+            1
+          ],
+          [
+            "bow",
+            1
+          ],
+          [
+            "arrow",
+            64
+          ],
+          [
+            "potion",
+            2,
+            "21"
+          ]
+        ]
+      },
+      {
+        "label": "远古城市",
+        "desc": "羊毛、雪球、夜视与末影珍珠",
+        "items": [
+          [
+            "white_wool",
+            64
+          ],
+          [
+            "snowball",
+            16
+          ],
+          [
+            "potion",
+            2,
+            "6"
+          ],
+          [
+            "ender_pearl",
+            4
+          ]
+        ]
+      },
+      {
+        "label": "海底神殿",
+        "desc": "水下呼吸、夜视、三叉戟与牛奶",
+        "items": [
+          [
+            "potion",
+            3,
+            "20"
+          ],
+          [
+            "potion",
+            2,
+            "6"
+          ],
+          [
+            "trident",
+            1
+          ],
+          [
+            "milk_bucket",
+            1
+          ]
+        ]
+      },
+      {
+        "label": "下界探险",
+        "desc": "金靴、抗火、圆石与打火石",
+        "items": [
+          [
+            "golden_boots",
+            1
+          ],
+          [
+            "potion",
+            3,
+            "13"
+          ],
+          [
+            "cobblestone",
+            64
+          ],
+          [
+            "flint_and_steel",
+            1
+          ]
+        ]
+      },
+      {
+        "label": "末影龙",
+        "desc": "缓降、弓箭、水桶与金苹果",
+        "items": [
+          [
+            "potion",
+            3,
+            "41"
+          ],
+          [
+            "bow",
+            1
+          ],
+          [
+            "arrow",
+            64
+          ],
+          [
+            "water_bucket",
+            1
+          ],
+          [
+            "golden_apple",
+            4
+          ]
+        ]
+      },
+      {
+        "label": "凋灵挑战",
+        "desc": "下界合金剑、力量、牛奶与不死图腾",
+        "items": [
+          [
+            "netherite_sword",
+            1
+          ],
+          [
+            "potion",
+            2,
+            "33"
+          ],
+          [
+            "milk_bucket",
+            2
+          ],
+          [
+            "totem_of_undying",
+            1
+          ]
+        ]
+      }
+    ],
+    "build": [
+      {
+        "label": "木屋建材包",
+        "desc": "橡木板×64、原木×64、玻璃×32、橡木门×2、火把×32",
+        "items": [
+          [
+            "oak_planks",
+            64
+          ],
+          [
+            "oak_log",
+            64
+          ],
+          [
+            "glass",
+            32
+          ],
+          [
+            "wooden_door",
+            2
+          ],
+          [
+            "torch",
+            32
+          ]
+        ]
+      },
+      {
+        "label": "石材砖墙包",
+        "desc": "圆石、石砖、深板岩砖、石英块各×64",
+        "items": [
+          [
+            "cobblestone",
+            64
+          ],
+          [
+            "stone_bricks",
+            64
+          ],
+          [
+            "deepslate_bricks",
+            64
+          ],
+          [
+            "quartz_block",
+            64
+          ]
+        ]
+      },
+      {
+        "label": "家居功能包",
+        "desc": "工作台、熔炉×2、箱子×4、床×1、灯笼×16",
+        "items": [
+          [
+            "crafting_table",
+            1
+          ],
+          [
+            "furnace",
+            2
+          ],
+          [
+            "chest",
+            4
+          ],
+          [
+            "bed",
+            1
+          ],
+          [
+            "lantern",
+            16
+          ]
+        ]
+      },
+      {
+        "label": "装备打造包",
+        "desc": "铁砧、附魔台、书架×15、青金石×32、钻石×32、铁锭×64",
+        "items": [
+          [
+            "anvil",
+            1
+          ],
+          [
+            "enchanting_table",
+            1
+          ],
+          [
+            "bookshelf",
+            15
+          ],
+          [
+            "lapis_lazuli",
+            32
+          ],
+          [
+            "diamond",
+            32
+          ],
+          [
+            "iron_ingot",
+            64
+          ]
+        ]
+      }
+    ],
+    "rare": [
+      {
+        "label": "不死图腾 ×1",
+        "desc": "拿在手里可免死一次",
+        "items": [
+          [
+            "totem_of_undying",
+            1
+          ]
+        ]
+      },
+      {
+        "label": "附魔金苹果 ×4",
+        "desc": "超强回血、抗火与伤害吸收",
+        "items": [
+          [
+            "enchanted_golden_apple",
+            4
+          ]
+        ]
+      },
+      {
+        "label": "三叉戟 ×1",
+        "desc": "可远程投掷的稀有海洋武器",
+        "items": [
+          [
+            "trident",
+            1
+          ]
+        ]
+      },
+      {
+        "label": "重锤 ×1",
+        "desc": "高空下落砸击的稀有强力武器",
+        "items": [
+          [
+            "mace",
+            1
+          ]
+        ]
+      },
+      {
+        "label": "信标 ×1",
+        "desc": "基地光柱，提供范围增益效果",
+        "items": [
+          [
+            "beacon",
+            1
+          ]
+        ]
+      },
+      {
+        "label": "龙蛋 ×1",
+        "desc": "击败末影龙的珍稀纪念品",
+        "items": [
+          [
+            "dragon_egg",
+            1
+          ]
+        ]
+      },
+      {
+        "label": "下界之星 ×1",
+        "desc": "合成信标的稀有 BOSS 掉落物",
+        "items": [
+          [
+            "nether_star",
+            1
+          ]
+        ]
+      },
+      {
+        "label": "海洋之心 ×1",
+        "desc": "制作水下呼吸潮涌核心的材料",
+        "items": [
+          [
+            "heart_of_the_sea",
+            1
+          ]
+        ]
+      }
+    ],
+    "explore": [
+      {
+        "label": "末影珍珠 ×16",
+        "desc": "丢出去瞬间传送到落点",
+        "items": [
+          [
+            "ender_pearl",
+            16
+          ]
+        ]
+      },
+      {
+        "label": "附魔之瓶 ×32",
+        "desc": "砸开快速获得大量经验值",
+        "items": [
+          [
+            "experience_bottle",
+            32
+          ]
+        ]
+      },
+      {
+        "label": "紫色潜影盒 ×2",
+        "desc": "装满物品也能整箱带走",
+        "items": [
+          [
+            "purple_shulker_box",
+            2
+          ]
+        ]
+      },
+      {
+        "label": "望远镜 ×1",
+        "desc": "拉近视角观察远处地形",
+        "items": [
+          [
+            "spyglass",
+            1
+          ]
+        ]
+      }
+    ]
+  }
+}

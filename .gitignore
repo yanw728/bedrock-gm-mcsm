@@ -1,0 +1,15 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.sqlite*
+*.log
+.env*
+.private/
+.DS_Store
+*.pem
+*.key
+config.json
+*.local.json
+*.sqlite3*
+*.zip

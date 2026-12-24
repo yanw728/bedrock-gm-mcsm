@@ -1,0 +1,7 @@
+{
+  "hostname": "change-me",
+  "daemon": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "instance": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "game_dir": "/srv/bedrock/data",
+  "instance_config": "/opt/mcsmanager/daemon/data/InstanceConfig"
+}
