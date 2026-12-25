@@ -99,6 +99,7 @@ async function loadCatalog() {
     catalog.set(id, {id, label, english, category});
     categories.add(category);
   }
+  searchSupply();
   catalogSize = catalog.size;
   for (const category of categories) $("item-category").add(new Option(category, category));
   renderItems();
@@ -226,6 +227,7 @@ function showPlayers({online, capacity, names}) {
 }
 
 function toggleButtons() {
+  showSupply();
   const hasPlayers = playerNames.length > 0;
   $("refresh").disabled = busy;
   for(const id of ["loc-kind","loc-filter","loc-key","fresh","ench","level"])$(id).disabled=busy||!guide;
@@ -314,7 +316,8 @@ async function loadGuide(){
   quickTabs=guide.kits;renderQuickGrid();
   for(const [id,[label]] of Object.entries(guide.enchant))$("ench").add(new Option(label+" · "+id,id));
   for(const [id,[,label]] of Object.entries(guide.potion))$("variant").add(new Option(label,id));
-  levels();locations();itemDetail();renderHunts();
+  $("supply-potion").replaceChildren(...Array.from($("variant").options,o=>new Option(o.text,o.value)));
+  searchSupply();levels();locations();itemDetail();renderHunts();
 }
 $("loc-filter").oninput=locations;
 $("loc-kind").onchange=()=>{$("loc-filter").value="";locations()};
@@ -341,7 +344,7 @@ $("loc-run").onclick=(reuse=false)=>{
           clearLocation();tpNote("地图或玩家已变化，请重新定位。");return;
         }
         page("home");
-        $("tp-details").open=true;
+
         $("tp-dim").value="overworld";
         $("tp-x").value=p.x;$("tp-z").value=p.z;$("tp-y").value="";
         findManualHeight();
@@ -838,6 +841,7 @@ for(const [group,items] of Object.entries(familyGroups)){
     b.onclick=async()=>{
       const out=$("family-result"),name=$("recipient").value,params={action};
       if(busy||!session)return;
+      b.parentNode.after(out);
       if(personal&&!playerNames.includes(name)){out.textContent="请重新选择在线玩家。";return}
       let impact=personal?name:"全服";
       if(group==="spawn-actions"){
@@ -860,7 +864,7 @@ for(const [group,items] of Object.entries(familyGroups)){
       if(action==="survival")impact+=" · 请先确认脚下有地面";
       if(group!=="rules"&&action!=="allow-list"&&!confirm([session.label,impact,label+"？"].join("\n")))return;
       if(session.token==="demo"){out.textContent="离线演示不执行家庭操作。";return}
-      b.parentNode.after(out);out.textContent="正在核对地图和回执…";
+      out.textContent="正在核对地图和回执…";
       let receipt;
       await placeRun(async()=>{
         if(!placesState||placesPlayer!==name)await rpc("info");
@@ -927,7 +931,7 @@ $("hunt-query").oninput=()=>{
   if(!$("hunt-query").value.trim())huntTab="全部挑战";
   renderHunts();
 };
-const pages={family:["family"],teleport:["teleport"],kits:["kits","items","enchants"],world:["player","world"]};
+const pages={family:["family"],teleport:["teleport"],kits:["kits","items","enchants"],world:["player","world","permissions"]};
 function page(key){
   const modes=["friend","explore","home"];
   const travel=modes.includes(key);
@@ -945,8 +949,44 @@ for(const b of document.querySelectorAll("[data-page]"))b.onclick=()=>{
   if(b.dataset.page==="explore")$("hunt-tabs").firstElementChild.click();
   document.querySelector(".dock").scrollIntoView({block:"nearest"});
 };
-$("kits-link").onclick=()=>page("kits");
-$("item-link").onclick=()=>{page("kits");$("item-search").focus()};
+function supplySelection(){
+  const value=$("supply-choice").value;
+  const kit=value.startsWith("kit:")?Object.values(quickTabs).flat()[Number(value.slice(4))]:null;
+  const item=catalog.get(value);
+  return {kit,item};
+}
+function showSupply(){
+  const {kit,item}=supplySelection();
+  $("supply-count").hidden=!item;
+  $("supply-potion").hidden=!item||!["potion","splash_potion","lingering_potion"].includes(item.id);
+  $("supply-preview").textContent=kit?kit.desc:item?.id||"没有匹配项";
+  $("supply-send").disabled=busy||!playerNames.length||(!kit&&!item)||(!$("supply-potion").hidden&&!guide);
+}
+function searchSupply(){
+  const query=normalize($("supply-search").value.trim()),select=$("supply-choice"),old=select.value;
+  const options=[];
+  Object.values(quickTabs).flat().forEach((kit,i)=>{
+    if(normalize(kit.label+" "+kit.desc).includes(query))options.push(new Option("套装 · "+kit.label,"kit:"+i));
+  });
+  for(const item of catalog.values()){
+    if([item.id,item.label,item.english].some(t=>normalize(t).includes(query)))options.push(new Option("物品 · "+item.label,item.id));
+  }
+  select.replaceChildren(...options);
+  if(options.some(o=>o.value===old))select.value=old;
+  showSupply();
+}
+$("supply-search").oninput=searchSupply;
+$("supply-choice").onchange=showSupply;
+$("supply-send").onclick=async()=>{
+  const {kit,item}=supplySelection(),qty=$("supply-qty");
+  if(busy||(!kit&&!item)||(!kit&&!qty.reportValidity()))return;
+  const out=$("supply-result");
+  out.textContent="";
+  $("status").textContent="";
+  await deliver(kit?kit.items:[[item.id,Number(qty.value),$("supply-potion").hidden?undefined:$("supply-potion").value]],kit?.label);
+  out.textContent=$("status").textContent;
+  $("status").textContent="";
+};
 page("family");
 renderHunts();
 

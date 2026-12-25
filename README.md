@@ -14,12 +14,12 @@ Download **bedrock-gm-demo.zip** from [Releases](https://github.com/yanw728/bedr
 
 | Section | What you can do |
 | --- | --- |
-| Quick | Rescue a player, set a respawn point, broadcast a message or manage admission |
+| Quick | Rescue players, give kits or items inline and broadcast messages |
 | Friends | Visit, bring or gather players |
 | Challenges | Find coordinates, check a landing, then confirm travel |
-| Places | Return home, go back or bookmark a destination |
+| Places | Return home, bookmark a destination or set a respawn point |
 | Gear | Search 1,640 item IDs, preview 29 kits, choose potion variants and enchant held items |
-| Manage | Change modes, review operator permissions and query or adjust world rules |
+| Manage | Manage admission, change modes, review operator permissions and query or adjust world rules |
 
 ![Exploration cards and landing modes](docs/images/en-explore.png)
 

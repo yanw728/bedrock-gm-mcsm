@@ -49,6 +49,7 @@ try{
    const data={scope:'main',port:19132,world:'DemoWorld',spots:[],point:{x:745,y:-23,z:1167,dim:'overworld'},landing:'interior'};
    if(q.op==='find')Object.assign(data,{structure:{x:745,z:1161,distance:"321"},discovery:1});
    if(q.op==='locate')data.location={dim:'overworld',x:12,z:34,distance:42};
+   if(q.op==='supply')data.confirmed=true;
    if(q.op==='family')data.receipt='模拟回执';
    if(ops.some(x=>x.op==='landing')){
      data.discovery=1;
@@ -81,6 +82,26 @@ try{
  assert(!ops.some(q=>['point','visit','scout'].includes(q.op)));
  await p.fill('#hunt-query','');
  await p.click('[data-page="family"]');
+ await p.fill('#supply-search','diamond_sword');
+ await p.selectOption('#supply-choice','diamond_sword');
+ await p.fill('#supply-qty','3');
+ p.once('dialog',d=>d.dismiss());
+ await p.click('#supply-send');
+ assert(!ops.some(q=>q.op==='supply'));
+ p.once('dialog',d=>d.accept());
+ await p.click('#supply-send');
+ await p.waitForFunction(()=>document.querySelector('#supply-result').textContent.includes('已确认'));
+ assert.equal(ops.at(-1).params.amount,3);
+ assert.equal(ops.at(-1).params.key,'diamond_sword');
+ await p.fill('#supply-search','铁制全套');
+ assert.equal(await p.locator('#supply-count').isVisible(),false);
+ assert.equal(await p.locator('#family details').count(),0);
+ await p.click('[data-page="world"]');
+ await p.waitForSelector('[data-op="op"]');
+ await p.waitForSelector('#allow-name');
+ await p.click('[data-page="home"]');
+ await p.waitForSelector('#spawn-x');
+ await p.click('[data-page="family"]');
  p.once('dialog',d=>d.dismiss());
  await p.click('[data-family="night"]');
  assert(!ops.some(q=>q.op==='family'));
@@ -107,7 +128,7 @@ try{
  await p.waitForFunction(()=>document.querySelector('#discoveries').textContent.includes('已传送'));
  assert.equal(ops.at(-1).id,1);
  await p.click('[data-page="home"]');
- await p.click('#tp-details summary');
+ await p.waitForSelector('#tp-x');
  await p.fill('#tp-x','745');await p.fill('#tp-z','1161');
  await p.click('#tp-go');await p.waitForFunction(()=>document.querySelector('#tp-y').value==='-23');
  assert.deepEqual(ops.at(-1).key,{x:745,z:1161});

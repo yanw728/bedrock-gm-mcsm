@@ -2,6 +2,9 @@
 
 ## Unreleased / 主分支更新
 
+- Quick give combines kit and item search. Access and operator controls stay visible at the bottom of Manage.
+- 常用区直接搜索发放套装和物品。白名单与管理员权限放在管理页底部，保留执行确认。
+
 - Six top-level tabs with direct access to Friends, Challenges and Places. Compact cards scroll with the page.
 - Cache discoveries per world and dimension. Separate coordinate search, landing checks and confirmed travel. Recheck saved landings before travel.
 - 朋友、挑战、地点升为一级菜单。挑战卡取消内部滚动，分步定位并复用坐标，已存落点先复核再传送。

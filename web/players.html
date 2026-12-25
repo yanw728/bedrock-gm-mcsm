@@ -26,21 +26,24 @@
 <button data-page="family" aria-pressed="true">常用</button><button data-page="friend" aria-pressed="false">朋友</button><button id="find-challenge" data-page="explore" aria-pressed="false">挑战</button><button data-page="home" aria-pressed="false">地点</button><button data-page="kits" aria-pressed="false">装备</button><button data-page="world" aria-pressed="false">管理</button>
 </nav>
 <section id="family" class="stack">
-<h2>常用操作</h2>
-<div class="shortcuts"><button id="kits-link">发套装</button><button id="item-link">找物品</button></div>
-<h3>玩家救援</h3>
+<h2>玩家救援</h2>
 <div class="family-grid" id="rescue"><button type="button" id="heal-player" class="secondary player-action">满血饱食</button></div>
-<details><summary>重生点 · 与回家传送分开</summary>
-<p class="sub">个人重生点只影响所选玩家。世界出生点影响新玩家及没有个人重生点的玩家。只接受主世界可站立的位置。</p>
-<div class="family-grid" id="birth"></div>
-<div class="spawn-inputs"><input id="spawn-x" placeholder="X" aria-label="重生 X"><input id="spawn-y" placeholder="Y" aria-label="重生 Y"><input id="spawn-z" placeholder="Z" aria-label="重生 Z"></div>
-<div class="family-grid" id="spawn-actions"></div></details>
 
-<details><summary>全员提醒、白名单与临时下线</summary>
-<label>发给所有人<input id="notice" maxlength="40" value="十分钟后集合"></label>
+
+<div class="supply-box">
+<h3>快速发放</h3>
+<input type="search" id="supply-search" placeholder="搜索套装、物品或 ID" aria-label="搜索套装、物品或 ID">
+<select id="supply-choice" aria-label="选择发放内容"></select>
+<small id="supply-preview"></small>
+<select hidden id="supply-potion" aria-label="药水种类"></select>
+<div class="row"><label id="supply-count">数量<input type="number" id="supply-qty" min="1" max="64" required value="1"></label>
+<button id="supply-send" disabled>确认发放</button></div>
+<output id="supply-result" aria-live="polite"></output>
+</div>
+<h3>全员提醒</h3>
+<label><input aria-label="发给所有人" id="notice" maxlength="40" value="十分钟后集合"></label>
 <div class="hunt-tabs" id="presets"></div><div id="announce"></div>
-<h3>进出管理</h3><label>Xbox 玩家名<input id="allow-name" maxlength="32" autocomplete="off"></label><div class="family-grid" id="access"></div>
-<small>临时下线后还能再进。家人和朋友保留普通成员权限，白名单保持开启。</small></details>
+
 <output id="family-result" aria-live="polite"></output>
 </section>
 <section id="teleport">
@@ -51,7 +54,7 @@
 <div class="row"><strong id="gm-position">正在读取位置…</strong><button class="secondary chip" id="gm-refresh">刷新位置</button></div>
 <div class="tp-save-row"><input id="gm-title" placeholder="地点名（可不填）" maxlength="24" aria-label="共享地点名称"><button id="gm-mark">收藏这里</button></div>
 <div class="gm-pair"><div><button id="gm-home">回家</button><small id="gm-home-label"></small></div><div><button id="gm-back">返回上一处</button><small id="gm-back-label"></small></div></div>
-<button id="gm-set" class="secondary">设这里为家</button><small>家是传送点。死亡后在哪里醒来，请在「家庭常用」设置重生点。</small>
+<button id="gm-set" class="secondary">设这里为家</button><small>家是传送点。死亡后在哪里醒来，请在「地点」设置重生点。</small>
 </div>
 <p id="tp-note" role="status" aria-live="polite"></p>
 
@@ -86,14 +89,14 @@
 <p id="tp-guide"></p>
 <button type="button" id="tp-use" class="secondary">寻找附近落点</button>
 </div>
-<details open><summary>探索记录 · 最近发现的 30 处</summary>
+<div><h3>探索记录 · 最近发现的 30 处</h3>
 <p class="tp-tip">同地图共享。到访仅记录当前玩家通过探索记录或挑战按钮成功传送，未记录不代表没去过。</p>
-<div id="discoveries"></div></details>
+<div id="discoveries"></div></div>
 </div>
 <div class="stack" id="tp-home" hidden>
 <div id="tp-places"></div><div id="gm-old"></div>
-<details id="tp-details">
-<summary>高级选项 · 手动输入坐标</summary>
+<div id="tp-details">
+<h3>手动输入坐标</h3>
 <div class="stack">
 <p class="sub">已知坐标时才需要填写。平时站在目的地，点击上方的「收藏这里」即可。</p>
 <label>地点在哪个世界？<select id="tp-dim"><option value="overworld">主世界</option><option value="nether">下界</option><option value="the_end">末地</option></select></label>
@@ -107,7 +110,11 @@
 <div class="tp-save-row"><input id="tp-name" aria-label="地点名称" placeholder="家、基地、村庄…" maxlength="24"><button id="tp-save" class="secondary">保存地点</button></div>
 <small class="sub">地点由 Bedrock GM Service保存。家和返回点按玩家单独记录。</small>
 </div>
-</details>
+</div><div><h3>重生点 · 与回家传送分开</h3>
+<p class="sub">个人重生点只影响所选玩家。世界出生点影响新玩家及没有个人重生点的玩家。只接受主世界可站立的位置。</p>
+<div class="family-grid" id="birth"></div>
+<div class="spawn-inputs"><input id="spawn-x" placeholder="X" aria-label="重生 X"><input id="spawn-y" placeholder="Y" aria-label="重生 Y"><input id="spawn-z" placeholder="Z" aria-label="重生 Z"></div>
+<div class="family-grid" id="spawn-actions"></div></div>
 </div>
 
 </section>
@@ -168,18 +175,14 @@
 <button type="button" class="secondary player-action" data-gamemode="creative">切创造</button>
 <button type="button" class="secondary player-action" data-gamemode="adventure">切冒险</button>
 </div>
-<div class="row actions">
-<details><summary>仅限家长 · 管理权限</summary><button type="button" class="secondary player-action" data-op="op">设为管理员</button>
-<button type="button" class="secondary player-action" data-op="deop">取消管理员</button></details>
 
-</div>
 
 </div>
 </section>
 
 <section id="world">
-<h2>世界控制</h2><details><summary>家庭规则 · 先查询，再调整</summary>
-<div class="family-grid" id="rules"></div><div class="family-grid" id="adjust"></div></details>
+<h2>世界控制</h2><small>以下调整会影响全服。</small><div><h3>家庭规则 · 先查询，再调整</h3>
+<div class="family-grid" id="rules"></div><div class="family-grid" id="adjust"></div></div>
 <div class="stack">
 <div class="row actions">
 <button type="button" class="secondary world-action" data-world="time-day">调为白天</button>
@@ -193,6 +196,9 @@
 </div>
 </div>
 </section>
+<section id="permissions" class="stack"><h3>进出管理</h3><label>Xbox 玩家名<input id="allow-name" maxlength="32" autocomplete="off"></label><div class="family-grid" id="access"></div>
+<small>临时下线后还能再进。家人和朋友保留普通成员权限，白名单保持开启。</small><div><h3>仅限家长 · 管理权限</h3><small>管理员可以修改世界和玩家权限，请核对所选玩家。</small><div class="family-grid"><button type="button" class="secondary player-action" data-op="op">设为管理员</button>
+<button type="button" class="secondary player-action" data-op="deop">取消管理员</button></div></div></section>
 </div>
 <p id="status" role="status" aria-live="polite"></p>
 </main>
