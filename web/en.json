@@ -142,7 +142,8 @@
     "全员提醒": "Broadcast",
     "管理员可以修改世界和玩家权限，请核对所选玩家。": "Operators can change the world and player permissions. Verify the selected player.",
     "以下调整会影响全服。": "Changes below affect everyone.",
-    "家是传送点。死亡后在哪里醒来，请在「地点」设置重生点。": "Home is a teleport point. Set a separate respawn point under Places."
+    "家是传送点。死亡后在哪里醒来，请在「地点」设置重生点。": "Home is a teleport point. Set a separate respawn point under Places.",
+    "新地点先检查落点。已有落点可直接点传送，出发前自动复核。已传送仅表示当前玩家的面板记录。": "Check new landings first. Saved landings are rechecked automatically on teleport. Visits are recorded per player."
   },
   "js": {
     "铁剑": "Iron Sword",
@@ -519,6 +520,10 @@
     "未就绪，请检查节点连接。": " unavailable. Check the node.",
     "套装": "Kit",
     "物品": "Item",
-    "没有匹配项": "No matches"
+    "没有匹配项": "No matches",
+    "传送": "Teleport",
+    "已保存落点": "Saved landing",
+    "传送前自动复核，不重复搜索。": "Landing rechecked on teleport without a new search.",
+    "请先核对玩家位置。重新检查只查落点，不会传送。": "Check player position first. Rescanning does not teleport."
   }
 }

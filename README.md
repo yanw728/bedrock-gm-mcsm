@@ -23,6 +23,8 @@ Download **bedrock-gm-demo.zip** from [Releases](https://github.com/yanw728/bedr
 
 ![Exploration cards and landing modes](docs/images/en-explore.png)
 
+History shows **Check landing** for unverified destinations and **Teleport** for saved safe landings. After confirmation the server checks the saved spot again. A visit badge only tracks travel.
+
 The 17 cards scroll with the page. Nine land challenges save coordinates first and check a landing only on request. Known destinations reuse saved coordinates and recheck existing landings locally. Use advanced search to locate again. Two also look for interior floors. Eight more structures, 18 camp variants and 89 biomes use coordinate search. Version-dependent entries may be unavailable in your world. A landing check cannot rule out mobs or later terrain changes.
 
 ## Support and limits

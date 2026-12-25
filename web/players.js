@@ -554,6 +554,7 @@ function readPosition() {
 }
 function placeText(p) {return dimensions[p.dim]+" · "+[p.x,p.y,p.z].join(" / ");}
 const placeKey = "gm-places-v1:"+target.daemon+":"+target.instance;
+const retryLanding=new Set();
 let placesState=null, placesPlayer="", placesChannel=null;
 async function placesEndpoint(){
   const query=new URLSearchParams({token:session.token,page:"1",page_size:"10",instance_name:"Bedrock GM Service"});
@@ -626,15 +627,17 @@ function renderPlaces(){
   for(const item of d?.discoveries||[]){
     const row=document.createElement("div"),desc=document.createElement("span"),go=document.createElement("button");
     const title=challenges[item.key]?.[0]||"探险地点";
-    if(item.landing==="pending"){
-      desc.textContent=title+" · X "+item.point.x+" / Z "+item.point.z;
-      go.textContent="检查落点";go.onclick=()=>scoutMain(item.key,item.id);
-      row.append(desc,go);history.append(row);continue;
+    const heading=document.createElement("strong"),coords=document.createElement("small");
+    heading.textContent=title;
+    if(readyLanding(item)){
+      heading.textContent+=item.landing==="interior"?" · 内部":" · 附近地表";
+      if(current&&item.visited)heading.textContent+=" · 已传送";
+      coords.textContent=placeText(item.point);
+    }else{
+      coords.textContent="X "+item.point.x+" / Z "+item.point.z+" · Y 待检测";
     }
-    const label=title+(item.landing==="interior"?" · 内部":" · 附近地表");
-    desc.textContent=label+" · "+(current&&item.visited?"已传送":"暂无到访记录")+" · "+placeText(item.point);
-    go.textContent="前往";go.disabled=!current||!n||busy;
-    go.textContent="检查安全落点";go.onclick=()=>scoutMain(item.key,item.id);
+    desc.append(heading,coords);
+    travelAction(go,item,d.scope);
     row.append(desc,go);history.append(row);
   }
   if(!history.childElementCount)history.textContent="找到陆地挑战后会自动记录。";
@@ -744,6 +747,42 @@ function prepMain() {
   $("tp-y").placeholder="自动查找";
   $("tp-details").querySelector(".sub").textContent="主世界只填 X、Z 就能找附近的地面。试炼密室和远古城市会优先检查内部，其余地点只检查地面。";
 }
+function readyLanding(item){
+  return ["interior","surface"].includes(item?.landing)&&item.point?.dim==="overworld"&&
+    ["x","y","z"].every(axis=>Number.isInteger(item.point[axis]));
+}
+
+function travelAction(button,item,scope){
+  const token=scope+":"+item.id;
+  const ready=readyLanding(item),retry=retryLanding.has(token);
+  button.hidden=false;
+  button.textContent=retry?"重新检查落点":ready?"传送":"检查落点";
+  button.classList.toggle("secondary",!ready||retry);
+  button.onclick=()=>{
+    if(busy||scope!==placesState?.scope)return;
+    if(!ready||retry)return scoutMain(item.key,item.id,retry);
+    const name=$("recipient").value;
+    const label=challenges[item.key][0]+" · "+placeText(item.point);
+    if(!name||name!==placesPlayer||!confirm(session.label+"\n让 "+name+" 前往"+label+"？\n将检查落点，成功后可返回。"))return;
+    placeRun(async()=>{
+      try{
+        const d=await rpc("visit",{id:item.id,point:item.point});
+        tpNote(name+" 已到达"+label);
+        $("tp-found").hidden=true;
+      }catch(e){
+        retryLanding.add(token);
+        renderPlaces();
+        $("tp-found").hidden=false;
+        $("tp-found-name").textContent=label;
+        $("tp-location").textContent=e.message;
+        $("tp-guide").textContent="请先核对玩家位置。重新检查只查落点，不会传送。";
+        travelAction($("tp-use"),item,scope);
+        $("tp-found").scrollIntoView({block:"center"});
+        throw e;
+      }
+    },"正在加载落点并检查周围方块…");
+  };
+}
 async function findMain(key){
   const area=$("tp-found"),button=$("tp-use"),name=$("recipient").value;
   area.hidden=false;button.hidden=true;button.onclick=null;
@@ -755,9 +794,12 @@ async function findMain(key){
     area.hidden=false;
     $("tp-location").textContent=(d.cached?"已保存坐标":"新发现")+" · X "+d.structure.x+" / Z "+d.structure.z+" · Y "+(d.structure.y??"待检测")+(d.structure.distance?" · "+"首次距离"+" "+d.structure.distance+" 格":"");
     $("tp-guide").textContent=challenges[key][2];
-    button.hidden=!name;button.textContent="检查安全落点";
-    button.onclick=()=>{if(name===$("recipient").value&&placesState?.scope===d.scope)scoutMain(key,d.discovery)};
-    tpNote("尚未检查落点，不会移动玩家。");
+    const item=d.discoveries?.find(x=>x.id===d.discovery)||{id:d.discovery,key,landing:"pending"};
+    travelAction(button,item,d.scope);
+    if(readyLanding(item)){
+      $("tp-location").textContent="已保存落点"+" · "+placeText(item.point);
+      tpNote("传送前自动复核，不重复搜索。");
+    }else tpNote("尚未检查落点，不会移动玩家。");
   });
   if($("tp-location").textContent==="正在查找坐标…")$("tp-location").textContent=$("tp-note").textContent;
 }
@@ -784,12 +826,9 @@ async function scoutMain(key,id,rescan=false){
     $("tp-location").textContent="X "+p.x+"　Y "+p.y+"　Z "+p.z;
     $("tp-guide").textContent=(inside?"已检查地板和站立空间，里面可能有怪物。":(key==="ancient_city"||key==="trial_chambers")?"内部没有通过检查，只到附近地面，还需要自己找入口。":"已检查附近地面。")+tip;
     area.hidden=false;ready=true;
-    button.textContent=player?"确认传送":"请先选择在线玩家";
-    button.hidden=false;
-    button.onclick=()=>{
-      if(!player||$("recipient").value!==player){tpNote("玩家已变更，请重新查找。");return;}
-      goPlace(d.discovery?"visit":"point",where+"（"+placeText(p)+"）",{point:p,id:d.discovery});
-    };
+    retryLanding.delete(d.scope+":"+id);
+    travelAction(button,{key,id,point:p,landing:d.landing},d.scope);
+    renderPlaces();
     tpNote(player?"已自动确定高度。确认传送前还会再检查落点。":"已找到位置，玩家上线后请重新查找。");
   },"正在自动寻找 "+label+" 的落点…");
   if(!ready){

@@ -123,10 +123,14 @@ try{
  await p.click('#tp-use');
  assert(!ops.some(q=>['point','visit'].includes(q.op)));
  p.once('dialog',d=>d.accept());
+ assert.equal(await p.innerText('#discoveries button'),'传送');
  await p.click('#discoveries button');
- await p.click('#tp-use');
  await p.waitForFunction(()=>document.querySelector('#discoveries').textContent.includes('已传送'));
  assert.equal(ops.at(-1).id,1);
+ assert.equal(ops.filter(q=>q.op==='landing').length,1);
+ await p.click('[data-challenge="trial_chambers"]');
+ await p.waitForFunction(()=>document.querySelector('#tp-use').textContent==='传送'&&!document.querySelector('#tp-use').disabled);
+ assert.equal(ops.at(-1).op,'find');
  await p.click('[data-page="home"]');
  await p.waitForSelector('#tp-x');
  await p.fill('#tp-x','745');await p.fill('#tp-z','1161');

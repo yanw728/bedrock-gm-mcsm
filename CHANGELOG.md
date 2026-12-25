@@ -2,6 +2,9 @@
 
 ## Unreleased / 主分支更新
 
+- History shows **Check landing** for unverified destinations and **Teleport** for saved safe landings. After confirmation the server checks the saved spot again. A visit badge only tracks travel.
+- 探索记录中，未验证的地点显示「检查落点」，已保存安全落点的显示「传送」。确认后服务器自动复核原落点。到访标记只记录行程。
+
 - Quick give combines kit and item search. Access and operator controls stay visible at the bottom of Manage.
 - 常用区直接搜索发放套装和物品。白名单与管理员权限放在管理页底部，保留执行确认。
 

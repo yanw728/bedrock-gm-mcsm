@@ -149,3 +149,7 @@ select,input,.stack,.stack>*,.row>*{min-width:0;max-width:100%}
 #permissions [data-op],#access [data-family="allow-remove"],[data-family="world-spawn"]{background:#fff5ed;border-color:#eacbb6;color:#893e17}
 #permissions small{display:block;margin:6px 0}
 #permissions>div:last-child{border-top:1px solid #dde6df;padding-top:16px}
+
+#discoveries span{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+#discoveries small{font-size:13px;font-variant-numeric:tabular-nums}
+#discoveries button{min-width:88px;max-width:42%}
