@@ -8,20 +8,22 @@ One admin entry for a Minecraft Bedrock Dedicated Server. Pick a player, find a 
 
 ## Try it offline
 
-Download **bedrock-gm-demo.zip** from [Releases](https://github.com/yanw728/bedrock-gm-mcsm/releases/latest), extract both files together and open **demo.html**. No account or server required. Try **Challenges → Trial Chambers**, cancel the teleport, then check the discovery history. Alex and Sam are simulated. The demo does not issue game commands. Reload to reset.
+Download **bedrock-gm-demo.zip** from [Releases](https://github.com/yanw728/bedrock-gm-mcsm/releases/latest), extract both files together and open **demo.html**. No account or server required. Try **Challenges → Trial Chambers**, check the landing, then cancel the teleport, then check the discovery history. Alex and Sam are simulated. The demo does not issue game commands. Reload to reset.
 
-## Four sections
+## Six main tabs
 
 | Section | What you can do |
 | --- | --- |
 | Quick | Rescue a player, set a respawn point, broadcast a message or manage admission |
-| Explore | Visit friends, return home, save places, find structures and review visits |
+| Friends | Visit, bring or gather players |
+| Challenges | Find coordinates, check a landing, then confirm travel |
+| Saved places | Return home, go back or bookmark a destination |
 | Gear | Search 1,640 item IDs, preview 29 kits, choose potion variants and enchant held items |
 | Manage | Change modes, review operator permissions and query or adjust world rules |
 
 ![Exploration cards and landing modes](docs/images/en-explore.png)
 
-Nine land challenges check a possible Overworld landing. Two also look for interior floors. Eight more structures, 18 camp variants and 89 biomes use coordinate search. Version-dependent entries may be unavailable in your world. A landing check cannot rule out mobs or later terrain changes.
+The 17 cards scroll with the page. Nine land challenges save coordinates first and check a landing only on request. Known destinations reuse saved coordinates and recheck existing landings locally. Use advanced search to locate again. Two also look for interior floors. Eight more structures, 18 camp variants and 89 biomes use coordinate search. Version-dependent entries may be unavailable in your world. A landing check cannot rule out mobs or later terrain changes.
 
 ## Support and limits
 

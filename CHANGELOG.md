@@ -1,5 +1,11 @@
 # Changelog / 更新记录
 
+## Unreleased / 主分支更新
+
+- Six top-level tabs with direct access to Friends, Challenges and Saved places. Compact cards scroll with the page.
+- Cache discoveries per world and dimension. Separate coordinate search, landing checks and confirmed travel. Recheck saved landings before travel.
+- 找朋友、找挑战、收藏地点升为一级菜单。挑战卡取消内部滚动，分步定位并复用坐标，已存落点先复核再传送。
+
 ## 1.0.0
 
 First public release of Bedrock GM for MCSManager.

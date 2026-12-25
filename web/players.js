@@ -321,7 +321,7 @@ $("loc-kind").onchange=()=>{$("loc-filter").value="";locations()};
 for(const id of ["loc-key","recipient","fresh"])$(id).addEventListener("change",clearLocation);
 $("item").addEventListener("change",itemDetail);
 $("ench").onchange=levels;
-$("loc-run").onclick=()=>{
+$("loc-run").onclick=(reuse=false)=>{
   const kind=$("loc-kind").value,key=kind==="poi"?$("loc-filter").value.trim():$("loc-key").value;
   $("tp-found").hidden=true;
   const fresh=kind==="structure"&&$("fresh").checked;
@@ -329,9 +329,9 @@ $("loc-run").onclick=()=>{
   clearLocation();
   return placeRun(async()=>{
     if(!placesState||placesPlayer!==$("recipient").value)await rpc("info");
-    const {location:p}=await rpc("locate",{params:{kind,key,fresh}});
+    const {location:p,cached}=await rpc("locate",{params:{kind,key,fresh},reuse:reuse===true});
     if(!p)throw Error("未收到定位结果");
-    $("loc-out").textContent=label+" · "+dimensions[p.dim]+" · X "+p.x+" / Y "+(p.y??"未知")+" / Z "+p.z+" · "+p.distance+" 格";
+    $("loc-out").textContent=label+" · "+dimensions[p.dim]+" · X "+p.x+" / Y "+(p.y??"未知")+" / Z "+p.z+" · "+(cached?"已保存坐标":p.distance+" 格");
     if(p.dim==="overworld"){
       const scope=placesState.scope,name=placesPlayer;
       $("loc-ground").hidden=false;
@@ -340,7 +340,7 @@ $("loc-run").onclick=()=>{
         if(scope!==placesState?.scope||name!==$("recipient").value){
           clearLocation();tpNote("地图或玩家已变化，请重新定位。");return;
         }
-        chooseMode("home");
+        page("home");
         $("tp-details").open=true;
         $("tp-dim").value="overworld";
         $("tp-x").value=p.x;$("tp-z").value=p.z;$("tp-y").value="";
@@ -623,13 +623,18 @@ function renderPlaces(){
   for(const item of d?.discoveries||[]){
     const row=document.createElement("div"),desc=document.createElement("span"),go=document.createElement("button");
     const title=challenges[item.key]?.[0]||"探险地点";
+    if(item.landing==="pending"){
+      desc.textContent=title+" · X "+item.point.x+" / Z "+item.point.z;
+      go.textContent="检查落点";go.onclick=()=>scoutMain(item.key,item.id);
+      row.append(desc,go);history.append(row);continue;
+    }
     const label=title+(item.landing==="interior"?" · 内部":" · 附近地表");
     desc.textContent=label+" · "+(current&&item.visited?"已传送":"暂无到访记录")+" · "+placeText(item.point);
     go.textContent="前往";go.disabled=!current||!n||busy;
-    go.onclick=()=>goPlace("visit",desc.textContent,{id:item.id,point:item.point});
+    go.textContent="检查安全落点";go.onclick=()=>scoutMain(item.key,item.id);
     row.append(desc,go);history.append(row);
   }
-  if(!history.childElementCount)history.textContent="找到可用落点后会自动记录。";
+  if(!history.childElementCount)history.textContent="找到陆地挑战后会自动记录。";
   const rows=d?.spots||[];
   $("tp-places").replaceChildren(...rows.map(p=>{
     const row=document.createElement("div"),label=document.createElement("div"),go=document.createElement("button"),remove=document.createElement("button");
@@ -730,26 +735,35 @@ const challenges = {
   end_city:["末地城","末地 · 鞘翅","先到末地，带缓降药水和末影珍珠。鞘翅在末地船上。"],
   village:["村庄","找村民 · 轻松","在地面附近找房屋和农田，可以与村民交易。"]
 };
-function chooseMode(mode){
-  for(const b of document.querySelectorAll("[data-mode]")){
-    const active=b.dataset.mode===mode;
-    b.setAttribute("aria-pressed",String(active));
-    $("tp-"+b.dataset.mode).hidden=!active;
-  }
-  tpNote("");
-}
-document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>chooseMode(b.dataset.mode));
 $("tp-y").addEventListener("input",renderFriends);
 function prepMain() {
-  $("tp-origin").textContent="主世界陆地挑战自动检查落点。其他地点按玩家当前维度查询坐标。查询不会移动玩家。";
+  $("tp-origin").textContent="优先使用本地图已保存的坐标。决定前往后再检查落点。找新地点请用高级定位。";
   $("tp-y").placeholder="自动查找";
   $("tp-details").querySelector(".sub").textContent="主世界只填 X、Z 就能找附近的地面。试炼密室和远古城市会优先检查内部，其余地点只检查地面。";
 }
-async function scoutMain(key){
+async function findMain(key){
+  const area=$("tp-found"),button=$("tp-use"),name=$("recipient").value;
+  area.hidden=false;button.hidden=true;button.onclick=null;
+  $("tp-found-name").textContent=challenges[key][0];
+  $("tp-location").textContent="正在查找坐标…";$("tp-guide").textContent="";
+  await placeRun(async()=>{
+    if(!placesState||name!==placesPlayer)await rpc("info");
+    const d=await rpc("find",{key});
+    area.hidden=false;
+    $("tp-location").textContent=(d.cached?"已保存坐标":"新发现")+" · X "+d.structure.x+" / Z "+d.structure.z+" · Y "+(d.structure.y??"待检测")+(d.structure.distance?" · "+"首次距离"+" "+d.structure.distance+" 格":"");
+    $("tp-guide").textContent=challenges[key][2];
+    button.hidden=!name;button.textContent="检查安全落点";
+    button.onclick=()=>{if(name===$("recipient").value&&placesState?.scope===d.scope)scoutMain(key,d.discovery)};
+    tpNote("尚未检查落点，不会移动玩家。");
+  });
+  if($("tp-location").textContent==="正在查找坐标…")$("tp-location").textContent=$("tp-note").textContent;
+}
+async function scoutMain(key,id,rescan=false){
+  if(busy)return;
   const [label,,tip]=challenges[key];
   const player=$("recipient").value;
   const area=$("tp-found"),button=$("tp-use");
-  area.hidden=false;
+  area.hidden=false;area.scrollIntoView({block:"center"});
   $("tp-found-name").textContent=label;
   $("tp-location").textContent="正在查找建筑和落点高度…";
   $("tp-guide").textContent="通常需要几秒到一分钟。不需要填 Y，玩家会留在原地。";
@@ -757,7 +771,7 @@ async function scoutMain(key){
   let ready=false;
   await placeRun(async()=>{
     if(!placesState || player!==placesPlayer)await rpc("info");
-    const d=await rpc("scout",{key});
+    const d=await rpc("landing",{key,id,rescan});
     const p=d.point;
     if(!Number.isInteger(p?.y)||!Number.isInteger(p.x)||!Number.isInteger(p.z)||d.port!==19132)
       throw new Error("没有确认到完整落点，未传送。请重新查找。");
@@ -767,7 +781,7 @@ async function scoutMain(key){
     $("tp-location").textContent="X "+p.x+"　Y "+p.y+"　Z "+p.z;
     $("tp-guide").textContent=(inside?"已检查地板和站立空间，里面可能有怪物。":(key==="ancient_city"||key==="trial_chambers")?"内部没有通过检查，只到附近地面，还需要自己找入口。":"已检查附近地面。")+tip;
     area.hidden=false;ready=true;
-    button.textContent=player?"传送到"+where:"请先选择在线玩家";
+    button.textContent=player?"确认传送":"请先选择在线玩家";
     button.hidden=false;
     button.onclick=()=>{
       if(!player||$("recipient").value!==player){tpNote("玩家已变更，请重新查找。");return;}
@@ -777,6 +791,8 @@ async function scoutMain(key){
   },"正在自动寻找 "+label+" 的落点…");
   if(!ready){
     area.hidden=false;
+    button.hidden=false;button.textContent="重新检查落点";
+    button.onclick=()=>scoutMain(key,id,true);
     $("tp-location").textContent="暂时没有可用落点";
     $("tp-guide").textContent=$("tp-note").textContent+" 请稍后重试或换个地点，不要猜高度。";
   }
@@ -798,7 +814,7 @@ function findManualHeight(){
 }
 
 function locateChallenge(key){
-  if(session?.main&&!busy&&land.has(key))return scoutMain(key);
+  if(session?.main&&!busy&&land.has(key))return findMain(key);
 }
 const familyGroups={
   rescue:{night:"夜视 3 分钟",water:"水下呼吸 3 分钟",fire:"抗火 3 分钟",clear:"清除全部效果",spectator:"旁观找人",survival:"切回生存"},
@@ -879,7 +895,7 @@ function renderHunts(){
     if(q?!normalize(key+label+hint+tip+group).includes(q):huntTab==="全部挑战"?!Object.hasOwn(challenges,key):group!==huntTab)continue;
     const b=document.createElement("button"), title=document.createElement("strong"), desc=document.createElement("span");
     b.type="button";b.className="quick-card";b.dataset.challenge=key;
-    title.textContent=label;desc.textContent=hint+" · "+(land.has(key)?"查落点":"查坐标");b.append(title,desc);
+    title.textContent=label;desc.textContent=hint+" · "+"查坐标";b.append(title,desc);
     b.onclick=async()=>{
       if(busy)return;
       clearLocation();$("tp-found").hidden=true;$("advanced-locate").open=false;
@@ -894,7 +910,7 @@ function renderHunts(){
       $("advanced-locate").open=true;
       $("loc-info").textContent=label+" · "+tip+(!playerNames.length?" 请先选择在线玩家。":"");
       $("advanced-locate").scrollIntoView({block:"start"});
-      if(!$("loc-run").disabled)await $("loc-run").onclick();
+      if(!$("loc-run").disabled)await $("loc-run").onclick(true);
     };
     list.append(b);
   }
@@ -913,12 +929,22 @@ $("hunt-query").oninput=()=>{
 };
 const pages={family:["family"],teleport:["teleport"],kits:["kits","items","enchants"],world:["player","world"]};
 function page(key){
-  for(const section of Object.values(pages).flat())$(section).hidden=!pages[key].includes(section);
-  for(const b of document.querySelectorAll("[data-page]"))b.setAttribute("aria-pressed",String(b.dataset.page===key));
+  const modes=["friend","explore","home"];
+  const travel=modes.includes(key);
+  const sections=pages[travel?"teleport":key];
+  for(const section of Object.values(pages).flat())$(section).hidden=!sections.includes(section);
+  for(const b of document.querySelectorAll("[data-page]")){
+    b.setAttribute("aria-pressed",String(b.dataset.page===key));
+    if(travel&&b.dataset.page===key)$("travel-title").textContent=b.textContent;
+  }
+  for(const mode of modes)$("tp-"+mode).hidden=key!==mode;
+  $("gm-locations").hidden=key!=="home";
 }
-for(const b of document.querySelectorAll("[data-page]"))b.onclick=()=>page(b.dataset.page);
-$("find-challenge").onclick=()=>{page("teleport");chooseMode("explore");$("hunt-tabs").firstElementChild.click();$("tp-explore").scrollIntoView()};
-$("friend-link").onclick=()=>{page("teleport");chooseMode("friend")};
+for(const b of document.querySelectorAll("[data-page]"))b.onclick=()=>{
+  page(b.dataset.page);
+  if(b.dataset.page==="explore")$("hunt-tabs").firstElementChild.click();
+  document.querySelector(".dock").scrollIntoView({block:"nearest"});
+};
 $("kits-link").onclick=()=>page("kits");
 $("item-link").onclick=()=>{page("kits");$("item-search").focus()};
 page("family");

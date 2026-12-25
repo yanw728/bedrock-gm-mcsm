@@ -2,13 +2,15 @@
 import os,sys,json,base64,re,sqlite3,subprocess as sp,time,hashlib
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from worker import Problem,need,player,checkpoint
+from worker import Problem,need,player,checkpoint,LAND,prepare
 R=Path(os.environ.get('GM_DATA_DIR','/var/lib/bedrock-gm'))
 os.umask(0o077)
 db=sqlite3.connect(R/'places.sqlite3')
 db.execute('''create table if not exists places(scope text, owner text, kind text, label text, point text, updated integer,primary key(scope,owner,kind,label))''')
 db.execute('''create table if not exists worlds(scope text primary key,port integer,world text)''')
 db.executescript("""
+CREATE TABLE IF NOT EXISTS origins(discovery integer primary key,info text);
+CREATE TABLE IF NOT EXISTS locations(scope text,dim text,kind text,key text,point text,primary key(scope,dim,kind,key));
 CREATE TABLE IF NOT EXISTS discoveries (
  id INTEGER PRIMARY KEY, scope TEXT NOT NULL, category TEXT NOT NULL,
  x INTEGER NOT NULL, z INTEGER NOT NULL, landing TEXT NOT NULL, point TEXT NOT NULL,
@@ -47,21 +49,53 @@ def process(q):
  with db:db.execute('insert or ignore into worlds values(?,?,?)',(scope,w['port'],w['world']))
  result={}
  if op=='info':pass
+ elif op=='locate' and q.get('reuse') is True:
+  params=q['params']
+  prepare(op,n,params)
+  need(not params.get('fresh'),'请重新查找')
+  dim=call('dimension')['dim']
+  values=(scope,dim,params['kind'],params['key'])
+  row=db.execute('select point from locations where scope=? and dim=? and kind=? and key=?',values).fetchone()
+  if row:
+   result=dict(location=json.loads(row[0]),cached=True)
+  else:
+   result=call(op,params=params)
+   loc=result['location']
+   need(loc['dim']==dim,'玩家维度改变，请重查')
+   with db:db.execute('insert or replace into locations values(?,?,?,?,?)',values+(json.dumps(loc),))
  elif op in ('locate','supply','enchant'):
   player(n)
   result=call(op,params=q.get('params'))
  elif op=='family':result=call(op,params=q.get('params'))
- elif op=='scout':
-  result=call('scout',key=q['key'])
-  if isinstance(q['key'],str):
-   loc=result['structure']
-   checkpoint(result['point'])
-   values=(scope,q['key'],loc['x'],loc['z'])
+ elif op=='find':
+  key=q['key']
+  need(key in LAND,'地点不支持')
+  row=db.execute('select id,x,z,(select info from origins where discovery=discoveries.id) from discoveries where scope=? and category=? order by id desc limit 1',(scope,key)).fetchone()
+  if row:
+   result=dict(discovery=row[0],structure=json.loads(row[3]) if row[3] else dict(x=row[1],z=row[2]),cached=True)
+  else:
+   loc=call('find',key=key)['structure']
+   pending=dict(dim='overworld',x=loc['x'],z=loc['z'])
    with db:
-    db.execute("""INSERT INTO discoveries(scope,category,x,z,landing,point)
-      VALUES(?,?,?,?,?,?) ON CONFLICT(scope,category,x,z) DO UPDATE SET
-      landing=excluded.landing,point=excluded.point""",values+(result['landing'],json.dumps(result['point'])))
-   result['discovery']=db.execute('SELECT id FROM discoveries WHERE scope=? AND category=? AND x=? AND z=?',values).fetchone()[0]
+    i=db.execute('insert into discoveries(scope,category,x,z,landing,point) values(?,?,?,?,?,?)',(scope,key,loc['x'],loc['z'],'pending',json.dumps(pending))).lastrowid
+    db.execute('insert or replace into origins values(?,?)',(i,json.dumps(loc)))
+   result=dict(discovery=i,structure=loc,cached=False)
+ elif op=='landing':
+  player(n)
+  row=db.execute('select category,x,z,landing,point from discoveries where scope=? and id=?',(scope,q['id'])).fetchone()
+  need(row and row[0] in LAND and row[0]==q['key'],'请重新查找')
+  if row[3]!='pending' and q.get('rescan') is not True:
+   p=json.loads(row[4])
+   need(call('check',point=p)['safe'],'落点已变化，请重新检查')
+   result=dict(point=p,landing=row[3])
+  else:
+   result=call('scout',category=row[0],key=dict(x=row[1],z=row[2]))
+   checkpoint(result['point'])
+   with db:db.execute('update discoveries set landing=?,point=? where scope=? and id=?',(result['landing'],json.dumps(result['point']),scope,q['id']))
+  result['discovery']=q['id']
+ elif op=='scout':
+  need(isinstance(q['key'],dict),'请刷新页面')
+  result=call('scout',key=q['key'])
  elif op=='delete':
   with db:db.execute('delete from places where scope=? and kind="spot" and label=?',(scope,label()))
  elif op=='manual':save('spot',label(),q['point'])
@@ -77,7 +111,7 @@ def process(q):
     need(player(q['friend'])!=n,'请选择另一名玩家')
     args['friend']=q['friend']
    elif op=='visit':
-    row=db.execute('SELECT point FROM discoveries WHERE scope=? AND id=?',(scope,q['id'])).fetchone()
+    row=db.execute("SELECT point FROM discoveries WHERE landing!='pending' AND scope=? AND id=?",(scope,q['id'])).fetchone()
     need(row and json.loads(row[0])==q['point'],'落点已变化，请重新确认')
     args['point']=json.loads(row[0])
    elif op=='point':

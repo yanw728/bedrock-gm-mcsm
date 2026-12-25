@@ -23,11 +23,11 @@
 </section>
 
 <nav class="dock" aria-label="功能分区">
-<button data-page="family" aria-pressed="true">常用</button><button data-page="teleport" aria-pressed="false">探险</button><button data-page="kits" aria-pressed="false">装备</button><button data-page="world" aria-pressed="false">管理</button>
+<button data-page="family" aria-pressed="true">常用</button><button data-page="friend" aria-pressed="false">找朋友</button><button id="find-challenge" data-page="explore" aria-pressed="false">找挑战</button><button data-page="home" aria-pressed="false">收藏地点</button><button data-page="kits" aria-pressed="false">装备</button><button data-page="world" aria-pressed="false">管理</button>
 </nav>
 <section id="family" class="stack">
 <h2>常用操作</h2>
-<div class="shortcuts"><button id="find-challenge">找挑战</button><button id="friend-link">找朋友</button><button id="kits-link">发套装</button><button id="item-link">找物品</button></div>
+<div class="shortcuts"><button id="kits-link">发套装</button><button id="item-link">找物品</button></div>
 <h3>玩家救援</h3>
 <div class="family-grid" id="rescue"><button type="button" id="heal-player" class="secondary player-action">满血饱食</button></div>
 <details><summary>重生点 · 与回家传送分开</summary>
@@ -44,7 +44,7 @@
 <output id="family-result" aria-live="polite"></output>
 </section>
 <section id="teleport">
-<h2>想去哪里？</h2>
+<h2 id="travel-title">想去哪里？</h2>
 <p class="sub" id="tp-who">选好上面的玩家，再选择要做的事。</p>
 <div id="gm-locations">
 <small id="gm-world"></small>
@@ -54,11 +54,7 @@
 <button id="gm-set" class="secondary">设这里为家</button><small>家是传送点。死亡后在哪里醒来，请在「家庭常用」设置重生点。</small>
 </div>
 <p id="tp-note" role="status" aria-live="polite"></p>
-<div class="tp-modes" role="group" aria-label="传送方式">
-<button data-mode="friend" aria-pressed="true">找朋友</button>
-<button data-mode="explore" aria-pressed="false">找挑战</button>
-<button data-mode="home" aria-pressed="false">收藏地点</button>
-</div>
+
 <div class="stack" id="tp-friend">
 <label>选一位朋友<select id="tp-target"></select></label>
 <div id="tp-friend-hint" class="tp-tip"></div>

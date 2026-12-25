@@ -16,6 +16,11 @@ const {chromium}=require('playwright-core');
     await p.screenshot({path:'dist/screens/'+lang+'-home.png'});
     await p.click('#find-challenge');
     assert.equal(await p.locator('[data-challenge]').count(),17);
+    for(const width of [390,960]){
+      await p.setViewportSize({width,height:844});
+      assert(await p.locator('#tp-choices').evaluate(el=>el.scrollHeight<=el.clientHeight+1 && el.scrollWidth<=el.clientWidth+1 && [...el.children].every(b=>b.offsetHeight>=44)));
+    }
+    await p.setViewportSize({width:960,height:960});
     await p.evaluate(()=>window.scrollTo(0,document.querySelector('#tp-explore').getBoundingClientRect().top+window.scrollY-80));
     await p.screenshot({path:'dist/screens/'+lang+'-explore.png'});
     await p.click('[data-page="kits"]');
@@ -23,8 +28,10 @@ const {chromium}=require('playwright-core');
     await p.evaluate(()=>window.scrollTo(0,0));
     await p.screenshot({path:'dist/screens/'+lang+'-gear.png'});
     await p.setViewportSize({width:390,height:844});
-    for(const tab of ['world','family','teleport','kits']){
+    for(const tab of ['world','family','friend','explore','home','kits']){
      await p.click('[data-page="'+tab+'"]');
+     assert.equal(await p.locator('.dock button[aria-pressed=true]').count(),1);
+     if(['friend','explore','home'].includes(tab))assert(await p.locator('#tp-'+tab).isVisible());
      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),lang+tab);
     }
     await p.setViewportSize({width:960,height:960});

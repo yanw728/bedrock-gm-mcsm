@@ -63,6 +63,7 @@ def prepare(op,n,args):
   suffix=' '+str(guide['potion'][variant][0])
  return f'give "{n}" minecraft:{key} {amount}'+suffix
 
+LAND=frozenset(['trial_chambers','village','pillager_outpost','ancient_city','mansion','temple','mineshaft','stronghold','trail_ruins'])
 class Game:
  def __init__(self,port):
   self.port=port;self.buf='';self.areas=[];self.started=time.monotonic()
@@ -210,11 +211,11 @@ class Game:
   need(re.fullmatch(success,m[0],re.I),'游戏拒绝操作，请核对主手物品、附魔冲突或物品类型')
   return dict(confirmed=True)
  def locate(self,key,n):
-  need(key in ['trial_chambers','village','pillager_outpost','ancient_city','mansion','temple','mineshaft','stronghold','trail_ruins'],'地点不支持')
+  need(key in LAND,'地点不支持')
   start='at "'+player(n)+'" in overworld' if n else 'in overworld positioned 0 64 0'
-  m=self.ask('execute '+start+' run locate structure minecraft:'+key,r'nearest (?:minecraft:)?'+key+r' is at block\s*\[?(-?\d+),\s*(?:\(y\?\)|-?\d+|~),\s*(-?\d+)\]?\s*\(([\d,.]+) blocks? away\)|could not find|no valid structure|not found',12)
+  m=self.ask('execute '+start+' run locate structure minecraft:'+key,r'nearest (?:minecraft:)?'+key+r' is at block\s*\[?(-?\d+),\s*(\(y\?\)|-?\d+|~),\s*(-?\d+)\]?\s*\(([\d,.]+) blocks? away\)|could not find|no valid structure|not found',12)
   need(m[1],'没有找到该建筑')
-  return dict(x=int(m[1]),z=int(m[2]),distance=m[3])
+  return dict(x=int(m[1]),y=int(m[2]) if m[2].lstrip('-').isdigit() else None,z=int(m[3]),distance=m[4])
  def move(self,n,p):
   d,x,y,z=checkpoint(p);n=player(n)
   need(self.inspect(p),'落点没有实心地面、空间不足或旁边有危险方块，未传送')
@@ -323,19 +324,22 @@ def run(q):
   if op=='family':return family(g,n,q.get('params'))
   if op in ('locate','supply','enchant'):return g.guided(op,n,q['params'])
   if op=='position':return g.position(n)
+  if op=='find':return dict(structure=g.locate(q['key'],n))
+  if op=='dimension':return dict(dim=g.position(n)['dim'])
   if op=='scout':
    key=q['key']
    if isinstance(key,dict):
     x,z=key.get('x'),key.get('z')
     need(type(x)==int and type(z)==int and max(abs(x),abs(z))<29999800,'请检查水平坐标')
     loc=dict(x=x,z=z)
-    key='ground'
-   else:loc=g.locate(key,n)
+    key=q.get('category','ground')
+    need(key=='ground' or key in LAND,'地点不支持')
+   else:raise Problem('请重新查找')
    p,kind=g.destination(key,loc['x'],loc['z'])
    return dict(point=p,structure=loc,landing=kind)
   if op=='check':
    p=q['point'];d,x,y,z=checkpoint(p);g.load(d,x,z)
-   return {'safe':g.inspect(p)}
+   return {'safe':g.inspect(p,True) and (p['y']>=0 or g.corners(p))}
   need(op=='move','操作无效')
   if q.get('friend'):
    friend=player(q['friend'])

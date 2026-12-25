@@ -495,6 +495,19 @@
     "的传送位置…": " landing…",
     "人。": " players.",
     "已传送：": "Teleported: ",
+    "已保存坐标": "Saved coordinates",
+    "检查落点": "Check landing",
+    "正在查找坐标…": "Finding coordinates…",
+    "新发现": "New discovery",
+    "准备前往，检查落点": "Check landing before travel",
+    "尚未检查落点，不会移动玩家。": "Landing unchecked. Nobody moved.",
+    "优先使用本地图已保存的坐标。决定前往后再检查落点。找新地点请用高级定位。": "Saved locations first. Check a landing when ready. Use advanced search for new locations.",
+    "找到陆地挑战后会自动记录。": "Land challenges are saved automatically.",
+    "检查安全落点": "Check safe landing",
+    "待检测": "pending",
+    "首次距离": "Original distance",
+    "确认传送": "Confirm teleport",
+    "重新检查落点": "Rescan landing",
     "未就绪，请检查节点连接。": " unavailable. Check the node."
   }
 }

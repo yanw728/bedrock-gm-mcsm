@@ -47,9 +47,10 @@ try{
    const [,nonce,body]=cmd.split(' '),q=JSON.parse(Buffer.from(body,'base64'));
    ops.push(q);
    const data={scope:'main',port:19132,world:'DemoWorld',spots:[],point:{x:745,y:-23,z:1167,dim:'overworld'},landing:'interior'};
+   if(q.op==='find')Object.assign(data,{structure:{x:745,z:1161,distance:"321"},discovery:1});
    if(q.op==='locate')data.location={dim:'overworld',x:12,z:34,distance:42};
    if(q.op==='family')data.receipt='模拟回执';
-   if(ops.some(x=>x.op==='scout'&&typeof x.key==='string')){
+   if(ops.some(x=>x.op==='landing')){
      data.discovery=1;
      data.discoveries=[{id:1,key:'trial_chambers',point:data.point,landing:data.landing,visited:ops.some(x=>x.op==='visit')}];
    }
@@ -90,16 +91,22 @@ try{
  assert.equal(ops.at(-1).params.action,'water');
  await p.click('#find-challenge');
  await p.click('[data-challenge="trial_chambers"]');
+ await p.waitForSelector('#tp-use');
+ assert.equal(ops.at(-1).op,'find');
+ assert.match(await p.innerText('#tp-location'),/Y 待检测.*321/);
+ assert(!ops.some(q=>q.op==='landing'||q.op==='scout'));
+ await p.click('#tp-use');
  await p.waitForFunction(()=>document.querySelector('#tp-location').textContent.includes('Y -23'));
- assert.equal(ops.at(-1).op,'scout');
+ assert.equal(ops.at(-1).op,'landing');
  p.once('dialog',d=>d.dismiss());
  await p.click('#tp-use');
  assert(!ops.some(q=>['point','visit'].includes(q.op)));
  p.once('dialog',d=>d.accept());
  await p.click('#discoveries button');
+ await p.click('#tp-use');
  await p.waitForFunction(()=>document.querySelector('#discoveries').textContent.includes('已传送'));
  assert.equal(ops.at(-1).id,1);
- await p.click('[data-mode="home"]');
+ await p.click('[data-page="home"]');
  await p.click('#tp-details summary');
  await p.fill('#tp-x','745');await p.fill('#tp-z','1161');
  await p.click('#tp-go');await p.waitForFunction(()=>document.querySelector('#tp-y').value==='-23');

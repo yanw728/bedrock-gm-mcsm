@@ -48,9 +48,6 @@ button.chip { min-height: 34px; padding: 4px 10px; font-size: 13px; }
 #tp-places > div button:first-child { text-align:left; }
 #tp-note { color:#215839; font-weight:600; margin:12px 0 0; }
 #tp-note:empty, #tp-places:empty { display:none; }
-.tp-modes { display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:6px;margin:14px 0; }
-.tp-modes button {padding:7px 2px;font-size:14px;background:#eff6ee;color:#215839;border-color:#bdcfbe;}
-.tp-modes button[aria-pressed=true]{background:#215839;color:#fff;border-color:#215839;}
 .tp-tip,#tp-places {font-size:14px;line-height:1.6;color:#53655a;margin:0;}
 #tp-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
 #tp-found {border-left:3px solid #367955;padding:12px;background:#f0f6ef;line-height:1.55;overflow-wrap:anywhere;}
@@ -84,7 +81,10 @@ button.chip { min-height: 34px; padding: 4px 10px; font-size: 13px; }
 .hunt-tabs { display:flex; flex-wrap:wrap; gap:6px; }
 .hunt-tabs button { font-size:14px; padding:8px 12px; border-radius:22px; background:#edf3ed; color:#225639; }
 .hunt-tabs button[aria-pressed=true] { background:#215839; color:white; }
-#tp-choices { max-height: min(52vh,480px); overflow:auto; padding:3px; }
+#tp-choices { gap:5px; }
+#tp-choices .quick-card { min-width:0; min-height:46px; padding:6px 8px; gap:2px; justify-content:center; overflow-wrap:anywhere; }
+#tp-choices strong { font-size:14px; line-height:1.2; }
+#tp-choices span { font-size:12px; line-height:1.2; }
 #hunt-query,#loc-key,#loc-filter { min-width:0; width:100%; }
 #advanced-locate .stack,#tp-explore { grid-template-columns:minmax(0,1fr); }
 .family-grid,.spawn-inputs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:8px 0; }
@@ -110,7 +110,7 @@ section{border:1px solid #d3dfdc;border-radius:18px;box-shadow:0 3px 9px #163736
 .dock{position:sticky;top:6px;z-index:5;margin:16px 0;background:var(--ink);padding:6px;border-radius:15px}
 .dock button,.shortcuts button{flex:1;min-width:0;border:none;background:none;color:#fff;padding:10px 4px;font-size:15px}
 .dock button[aria-pressed=true]{background:#d4f8df;color:var(--ink);border-radius:10px}
-.shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .shortcuts button{background:var(--mint);padding:20px 4px;border-radius:12px}
 .shortcuts button:first-child{background:#ffdc89;color:#49330f}
 #rescue,#tp-choices,.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -121,13 +121,13 @@ button.secondary,.tab{background:#f0f7f5;border-color:#c5ddd6;color:var(--ink)}
 button:hover:enabled{filter:brightness(.95)}
 .tabs{flex-wrap:wrap}
 .tab.active{background:var(--mint);color:white}
-#tp-explore,#items{scroll-margin-top:74px}
+#tp-explore,#items{scroll-margin-top:112px}
 select,input,.stack,.stack>*,.row>*{min-width:0;max-width:100%}
 #status:empty{display:none}
 @media(max-width:600px){
  #online{grid-template-columns:1fr;gap:8px}
  .shortcuts,#tp-choices,.quick-grid,#rescue{grid-template-columns:repeat(2,minmax(0,1fr))}
  .shortcuts button{padding:13px 4px}
- .dock{gap:2px}.dock button{font-size:13px}
+ .dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.dock button{font-size:13px}
  section{padding:14px}.brand small{font-size:10px}h1{font-size:26px}
 }

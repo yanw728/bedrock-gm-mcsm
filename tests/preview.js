@@ -14,14 +14,21 @@ rpc=async(op,args={})=>{
   const result={};
   if(op==="locate"){
     result.location={...state.position,x:128,z:-320,y:null,distance:364,dim:guide[args.params.kind]?.[args.params.key]?.[1].split(" / ")[0]||"overworld"};
-  }else if(op==="scout"){
+  }else if(["find","landing","scout"].includes(op)){
     const key=args.key;
     const i=Object.keys(challenges).indexOf(key);
     const point={dim:"overworld",x:key.x??745+i*120,y:[-23,68,-50,72][i]??72,z:key.z??1167+i*200};
+    if(op==="find"){
+      result.cached=demoMap.discoveries.some(d=>d.key===key);
+      if(!result.cached)demoMap.discoveries.unshift({id:i+1,point,key,landing:"pending"});
+      Object.assign(result,{structure:point,discovery:i+1});
+    }else{
+    if(op==="landing")demoMap.discoveries=demoMap.discoveries.filter(d=>d.key!==key);
     Object.assign(result,{point,landing:[0,2].includes(i)?"interior":"surface",structure:point});
     if(i>=0){
       result.discovery=i+1;
       if(!demoMap.discoveries.some(d=>d.id===i+1))demoMap.discoveries.unshift({id:i+1,point,key,landing:result.landing});
+    }
     }
   }else if(op==="sethome")state.home=state.position;
   else if(["visit","home","back","point","go"].includes(op)){
