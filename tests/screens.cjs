@@ -28,6 +28,10 @@ const {chromium}=require('playwright-core');
     await p.evaluate(()=>window.scrollTo(0,0));
     await p.screenshot({path:'dist/screens/'+lang+'-gear.png'});
     await p.setViewportSize({width:390,height:844});
+    assert.deepEqual(await p.locator(".dock button").allTextContents(),lang==="en"?["Quick","Friends","Challenges","Places","Gear","Manage"]:["常用","朋友","挑战","地点","装备","管理"]);
+    await p.click('[data-page="family"]');
+    await p.evaluate(()=>window.scrollTo(0,0));
+    await p.screenshot({path:"dist/screens/"+lang+"-mobile.png"});
     for(const tab of ['world','family','friend','explore','home','kits']){
      await p.click('[data-page="'+tab+'"]');
      assert.equal(await p.locator('.dock button[aria-pressed=true]').count(),1);

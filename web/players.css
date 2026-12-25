@@ -131,3 +131,10 @@ select,input,.stack,.stack>*,.row>*{min-width:0;max-width:100%}
  .dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.dock button{font-size:13px}
  section{padding:14px}.brand small{font-size:10px}h1{font-size:26px}
 }
+
+.dock button{border-radius:10px;line-height:1.25;font-weight:600}
+.dock button[aria-pressed=true]{font-weight:750}
+@media(min-width:342px) and (max-width:600px){
+  html:lang(zh) .dock{grid-template-columns:repeat(6,minmax(0,1fr));padding:4px}
+  html:lang(zh) .dock button{font-size:14px;padding-inline:1px}
+}
